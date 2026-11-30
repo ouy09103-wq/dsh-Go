@@ -6,6 +6,9 @@
 # tooling/build-apk.sh 打 release APK → tooling/release_assets.py 出
 # update.json / SHA256SUMS → 建 GitHub Release 并上传。
 #
+# 伙伴包：官方 release 会内置有版权的 whale-girl 伙伴包（不进仓库），fork
+# 的公开构建没有它，这里用 --no-companion 出包，其余功能一致。
+#
 # 签名：配置了 keystore secrets 用 release 签名，否则 debug 签名（可自装试用）。
 # 签名 secrets（可选）：ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD /
 # ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD。
@@ -140,7 +143,9 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: Build APK
-        run: bash tooling/build-apk.sh -f arm64 --build-name "${{ steps.version.outputs.name }}"
+        # 伙伴包（whale-girl）有版权，不进仓库；fork 的公开构建拿不到它，
+        # 上游 build-apk.sh 的 release 模式会因此直接退出。
+        run: bash tooling/build-apk.sh -f arm64 --no-companion --build-name "${{ steps.version.outputs.name }}"
 
       - name: Release assets
         run: |
