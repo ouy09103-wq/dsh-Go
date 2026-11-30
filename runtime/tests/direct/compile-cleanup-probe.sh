@@ -6,5 +6,5 @@ KOTLINC="${KOTLINC:-kotlinc}"
 OUT="${1:?output jar path required}"
 RUNTIME="$REPO/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime"
 mkdir -p "$(dirname "$OUT")"
-"$KOTLINC" "$RUNTIME/DshProcess.kt" "$RUNTIME/LogRedactor.kt" "$RUNTIME/ProotTempFiles.kt" "$RUNTIME/LaunchDiagnostics.kt" "$RUNTIME/DirectLaunch.kt" "$RUNTIME/L2sMigration.kt" "$RUNTIME/RuntimeProcessOwnership.kt" "$RUNTIME/SpeechGuest.kt" \
+"$KOTLINC" "$RUNTIME/DshProcess.kt" "$RUNTIME/LogRedactor.kt" "$RUNTIME/ProotTempFiles.kt" "$RUNTIME/LaunchDiagnostics.kt" "$RUNTIME/DirectLaunch.kt" "$RUNTIME/L2sMigration.kt" "$RUNTIME/RuntimeProcessOwnership.kt" "$RUNTIME/SpeechGuest.kt" "$RUNTIME/McpGuest.kt" "$REPO/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/Json.kt" \
   "$HERE/cleanup-probe/"*.kt -include-runtime -d "$OUT"
