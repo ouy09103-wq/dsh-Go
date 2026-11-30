@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'background_protection.dart';
+
 /// Lifecycle of the on-device Linux runtime and the local DSH server.
 enum RuntimePhase {
   notInstalled,
@@ -263,6 +265,7 @@ class RuntimeStatus {
     this.tawcEngineEnabled = false,
     this.tawcEngineAvailable = false,
     this.tawcEngineActive = false,
+    this.tawcRecoveryAvailable = false,
     this.mcpServers = const [],
     this.mcpActive = false,
     this.currentExecutionMode,
@@ -339,10 +342,13 @@ class RuntimeStatus {
   final bool directEngineActive;
   final String? directEngineFallbackReason;
 
-  /// The opt-in tawcroot launch (native `TawcrootLaunch`); one of it and Direct is on at most.
+  /// The tawcroot launch, on by default (native `TawcrootLaunch`); one of it and Direct is on at most.
   final bool tawcEngineEnabled;
   final bool tawcEngineAvailable;
   final bool tawcEngineActive;
+
+  /// Android can offer the opt-in launcher for the most recent PRoot failure.
+  final bool tawcRecoveryAvailable;
 
   /// External MCP servers (see native `McpGuest`), saved as a JSON list; applied on the next start.
   final List<McpServerConfig> mcpServers;
@@ -435,6 +441,7 @@ class RuntimeStatus {
     tawcEngineEnabled: map['tawcEngineEnabled'] == true,
     tawcEngineAvailable: map['tawcEngineAvailable'] == true,
     tawcEngineActive: map['tawcEngineActive'] == true,
+    tawcRecoveryAvailable: map['tawcRecoveryAvailable'] == true,
     mcpServers: McpServerConfig.listFrom(map['mcpServers'] as String?),
     mcpActive: map['mcpActive'] == true,
     currentExecutionMode: map['currentExecutionMode'] as String?,
@@ -782,6 +789,38 @@ class RuntimeBridge {
   /// Opens Android's "All files access" page for this app (fallback when legacy access is off).
   Future<bool> openAllFilesAccess() async => await _methods.invokeMethod<bool>('openAllFilesAccess') ?? false;
 
+  /// Optional native background protection; old hosts expose no switches.
+  Future<BackgroundProtection?> backgroundProtection() async {
+    try {
+      return BackgroundProtection.fromMap(await _methods.invokeMapMethod<Object?, Object?>('backgroundProtection'));
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  Future<BackgroundProtection?> setBackgroundProtection({
+    bool? audioEnabled,
+    bool? locationEnabled,
+    bool? taskEnabled,
+  }) async => BackgroundProtection.fromMap(
+    await _methods.invokeMapMethod<Object?, Object?>('setBackgroundProtection', {
+      'audioEnabled': ?audioEnabled,
+      'locationEnabled': ?locationEnabled,
+      'taskEnabled': ?taskEnabled,
+    }),
+  );
+
+  /// Opens the relevant system settings, without assuming permission was granted.
+  Future<bool> openBackgroundProtectionSettings() async {
+    try {
+      return await _methods.invokeMethod<bool>('openBackgroundProtectionSettings') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   /// Whether Android leaves DSH out of battery optimization; null without the native side.
   Future<bool?> batteryExempt() async {
     try {
@@ -852,7 +891,7 @@ class RuntimeBridge {
   /// HarmonyOS: closes the app and opens it again, the only way to another engine start.
   Future<void> reopenApp() => _methods.invokeMethod<void>('reopenApp');
 
-  /// iOS: whether a local turn is running, which is what asks the system to let it go on.
+  /// iOS and Android: report a local turn to the native background protection owner.
   Future<void> setTurnRunning(bool running) => _methods.invokeMethod<void>('turnRunning', {'running': running});
 
   /// Deletes the runtime with everything in /root except [keep].

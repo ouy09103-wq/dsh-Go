@@ -65,12 +65,15 @@ const _pages = {
   'page:phoneAlwaysAllow',
   'page:phoneAndroidShell',
   'page:phoneDnd',
+  'page:phoneSkills',
   'page:phoneUnlocks',
 };
 const _rows = {
   'phone-a11y-restore',
   'phone-confirm',
   'phone-auto-collapse',
+  'phone-edge-glow',
+  'phone-system-island',
   'phone-return',
   'phone-background-guide',
   'phone-files',
@@ -80,6 +83,8 @@ const _rows = {
   'pet-overlay-shows',
   'pet-overlay-framing',
   'auto-safe',
+  'feel-sounds',
+  'feel-launch-sound',
 };
 
 final _zh = lookupL10n(AppLocale.zhCN);
