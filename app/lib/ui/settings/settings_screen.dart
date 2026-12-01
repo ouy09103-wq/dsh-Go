@@ -127,8 +127,6 @@ class SettingsScreen extends ConsumerWidget {
     final newApi = search == null
         ? null
         : search.valueOf(const FieldRef(WebSearchSettingsPage.webNs, ['searchProvider'])) == 'deepseek-search-api';
-    int mcpCount(WidgetRef ref) =>
-        ref.watch(localRuntimeProvider.select((s) => s.status.mcpServers)).where((s) => s.enabled).length;
     // 通用. HarmonyOS has no battery exemption to report.
     final exempt = android ? ref.watch(batteryExemptProvider).value : null;
     // 主机.
