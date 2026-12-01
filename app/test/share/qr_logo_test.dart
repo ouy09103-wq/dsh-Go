@@ -180,7 +180,7 @@ void main() {
   test('the model reads real level-H codes back, at every logo version and mask', () {
     for (final text in [
       'https://qm.qq.com/q/example',
-      'https://github.com/ccch1mneyyy/dsh-go',
+      'https://github.com/ouy09103-wq/dsh-Go',
       'https://weixin.qq.com/r/${'x' * 30}',
     ]) {
       for (var mask = 0; mask < 8; mask++) {
@@ -255,11 +255,11 @@ void main() {
 
   test('withLogo: level H, versions 4–6, up to 58 bytes', () {
     expect(QrCode.withLogo('a')!.version, 4, reason: 'short text is raised to version 4');
-    expect(QrCode.withLogo('https://github.com/ccch1mneyyy/dsh-go')!.version, 5);
+    expect(QrCode.withLogo('https://github.com/ouy09103-wq/dsh-Go')!.version, 5);
     expect(QrCode.withLogo('x' * 58)!.version, 6);
     expect(QrCode.withLogo('x' * 58)!.ecc, QrEcc.high);
     expect(QrCode.withLogo('x' * 59), isNull);
-    expect(QrCode.encode('https://github.com/ccch1mneyyy/dsh-go').logoPlate, isNull, reason: 'level M');
+    expect(QrCode.encode('https://github.com/ouy09103-wq/dsh-Go').logoPlate, isNull, reason: 'level M');
     expect(QrCode.encode('x' * 70, ecc: QrEcc.high).logoPlate, isNull, reason: 'version 7');
   });
 
@@ -277,7 +277,7 @@ void main() {
       testWidgets('the tile on the centre, one module of plate round it ($size, quiet zone $quietZone)', (
         tester,
       ) async {
-        const data = 'https://github.com/ccch1mneyyy/dsh-go';
+        const data = 'https://github.com/ouy09103-wq/dsh-Go';
         await pump(tester, QrCodeView(data: data, size: size, quietZone: quietZone, logo: true));
         final (code, plate) = QrCodeView.codeFor(data, QrEcc.medium, logo: true, size: size, quietZone: quietZone);
         expect(code.ecc, QrEcc.high);
@@ -313,7 +313,7 @@ void main() {
 
     testWidgets('a code that would be too fine with a logo is drawn plain', (tester) async {
       // 58 bytes: version 6 at H, 1.36 per module on the share card's 64.
-      final data = 'https://github.com/ccch1mneyyy/dsh-go/releases/tag/v0.9.15';
+      final data = 'https://github.com/ouy09103-wq/dsh-Go/releases/tag/v0.9.15';
       await pump(tester, QrCodeView(data: data, size: 64, quietZone: 3, logo: true));
       expect(find.byKey(QrCodeView.logoKey), findsNothing);
       expect(QrCodeView.codeFor(data, QrEcc.medium, logo: true, size: 64, quietZone: 3).$1.ecc, QrEcc.medium);
@@ -323,7 +323,7 @@ void main() {
     });
 
     testWidgets('no logo unless asked', (tester) async {
-      await pump(tester, const QrCodeView(data: 'https://github.com/ccch1mneyyy/dsh-go'));
+      await pump(tester, const QrCodeView(data: 'https://github.com/ouy09103-wq/dsh-Go'));
       expect(find.byKey(QrCodeView.logoKey), findsNothing);
       expect(find.byType(BrandMark), findsNothing);
     });
@@ -332,7 +332,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        const QrCodeView(data: 'https://github.com/ccch1mneyyy/dsh-go', logo: true, semanticLabel: 'QR'),
+        const QrCodeView(data: 'https://github.com/ouy09103-wq/dsh-Go', logo: true, semanticLabel: 'QR'),
       );
       expect(find.bySemanticsLabel('QR'), findsOneWidget);
       expect(find.bySemanticsLabel('DSH'), findsNothing, reason: "the tile's own label");
