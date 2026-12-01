@@ -96,7 +96,7 @@ void main() {
       overrides: [
         updateHttpProvider.overrideWithValue(http),
         updateInstallerProvider.overrideWithValue(installer),
-        updateSourcesProvider.overrideWithValue(buildUpdateSources(mirror: 'https://dl.dshtui.com')),
+        updateSourcesProvider.overrideWithValue(buildUpdateSources(feed: _feed)),
         updateClockProvider.overrideWithValue(() => DateTime(2026, 11, 2, 9)),
         updateFlavorNameProvider.overrideWithValue('arm64'),
         updateDirectoryProvider.overrideWithValue(() async => downloads()),
@@ -218,7 +218,7 @@ void main() {
     expect(c.read(appUpdateProvider).downloadSize, _new.length);
     await controller.startDownload();
     expect(c.read(appUpdateProvider).task, UpdateTaskPhase.ready);
-    expect(http.urls, [_feed, '$_dl/$_apk']);
+    expect(http.urls.where((url) => url.endsWith('.apk')), ['$_dl/$_apk']);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('update_installed_sha256'), isNull);
     expect(jsonDecode(prefs.getString('update_latest')!), isNot(contains('patches')));

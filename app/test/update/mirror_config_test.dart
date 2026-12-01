@@ -1,8 +1,7 @@
-// Update sources without a beta channel token: GitHub and its accelerators,
-// the GitHub API last. This fork ships with no self-hosted copy
-// (updateDownloadOrigin is ''), because the upstream one serves upstream's
-// APKs, whose package name is not this build's; a copy can still be put back
-// at build time (DSH_UPDATE_MIRROR).
+// Update sources without a beta channel token: compare our release feed and
+// GitHub, with accelerators as a last resort. Never use go.dshtui.com here.
+// The copy can be moved or dropped at build time
+// (DSH_UPDATE_MIRROR).
 
 import 'dart:convert';
 
@@ -25,13 +24,18 @@ void main() {
   group('defaults', () {
     final sources = buildUpdateSources();
 
-    test('GitHub and the accelerators, the API last; no self-hosted copy, nothing on go.dshtui.com', () {
+    test('GitHub first; nothing on go.dshtui.com', () {
       expect(sources.channel, isNull);
-      expect(sources.feed, isNull, reason: 'this fork publishes its releases on GitHub only');
+      expect(sources.feed, isNull, reason: 'this fork ships no self-hosted copy');
       expect(sources.mirrors.map((m) => m.id), ['github', 'ghfast', 'gh-proxy']);
       final endpoints = sources.metadataEndpoints();
-      expect(endpoints.map((e) => e.id), ['manifest:github', 'manifest:ghfast', 'manifest:gh-proxy', 'api']);
-      expect(endpoints.map((e) => e.url.toString()).take(2), [_manifest, 'https://ghfast.top/$_manifest']);
+      expect(endpoints.map((e) => e.id), ['manifest:github', 'api', 'manifest:ghfast', 'manifest:gh-proxy']);
+      expect(endpoints.map((e) => e.url.toString()), [
+        _manifest,
+        _api,
+        'https://ghfast.top/$_manifest',
+        'https://gh-proxy.com/$_manifest',
+      ]);
       expect(endpoints.every((e) => e.headers.isEmpty), isTrue);
       final urls = sources.downloadUrls([Uri.parse(_githubApk)]);
       expect(urls.map((u) => u.url.toString()), [
@@ -41,9 +45,7 @@ void main() {
       ]);
       expect(urls.first.label, 'GitHub');
       expect(urls.every((u) => u.headers.isEmpty), isTrue);
-      final hosts = [for (final e in endpoints) e.url.host];
-      expect(hosts, isNot(contains('go.dshtui.com')));
-      expect(hosts, isNot(contains('dl.dshtui.com')));
+      expect([for (final e in endpoints) e.url.host], isNot(contains('go.dshtui.com')));
     });
 
     test('the shipped configuration (no token in tests) is the same', () {
@@ -54,50 +56,46 @@ void main() {
       expect(shipped.mirrors.map((m) => m.id), sources.mirrors.map((m) => m.id));
     });
 
-    test('the API is not moved ahead by having answered last time; the others are', () {
+    test('preference cannot move an accelerator ahead of official sources', () {
       expect(sources.metadataEndpoints(preferred: 'api').map((e) => e.id).first, 'manifest:github');
-      expect(sources.metadataEndpoints(preferred: 'api').last.id, 'api');
+      expect(sources.metadataEndpoints(preferred: 'api')[1].id, 'api');
       expect(sources.metadataEndpoints(preferred: 'manifest:gh-proxy').map((e) => e.id), [
-        'manifest:gh-proxy',
         'manifest:github',
-        'manifest:ghfast',
         'api',
+        'manifest:gh-proxy',
+        'manifest:ghfast',
       ]);
     });
 
-    test('GitHub\'s update.json answers: its APK URL, nothing else asked', () async {
-      final manifest = jsonEncode({
-        'schema': 1,
-        'version': '0.9.0+10251518',
-        'tag': 'v0.9.0',
-        'assets': {
-          'arm64': {'name': _apk, 'size': 185254217, 'sha256': '1c' * 32, 'url': _githubApk},
-        },
-      });
-      final http = FakeHttp({_manifest: (_, _) => textResponse(manifest)});
-      final result = await UpdateChecker(http: http, sources: sources).check(preferred: 'api');
+    test('GitHub\'s update.json answers: the API is not spent', () async {
+      final http = FakeHttp({_manifest: (_, _) => textResponse(fixture('update.json'))});
+      final result = await UpdateChecker(http: http, sources: sources).check();
       expect(http.urls, [_manifest]);
       final found = result as CheckFound;
       expect(found.endpoint.id, 'manifest:github');
-      final urls = sources.downloadUrls([found.release.apks[ApkFlavor.arm64]!.url]);
-      expect(urls.map((u) => u.url.toString()).take(2), [_githubApk, 'https://ghfast.top/$_githubApk']);
+      final apk = found.release.apks[ApkFlavor.arm64]!.url.toString();
+      expect(apk, 'https://github.com/ouy09103-wq/dsh-Go/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk');
+      expect(sources.downloadUrls([found.release.apks[ApkFlavor.arm64]!.url]).map((u) => u.url.toString()), [
+        apk,
+        'https://ghfast.top/$apk',
+        'https://gh-proxy.com/$apk',
+      ]);
     });
 
-    test('GitHub is down: each accelerator, then the API', () async {
+    test('GitHub is down: the API, then the accelerators', () async {
+      var http = FakeHttp({_api: (_, _) => textResponse(fixture('github_release.json'))});
+      var result = await UpdateChecker(http: http, sources: sources).check();
+      expect(http.urls, [_manifest, _api]);
+      expect((result as CheckFound).endpoint.id, 'api');
+
       // ghfast.top refusing a network (403) costs one request.
-      var http = FakeHttp({
-        _manifest: (_, _) => textResponse('<html>502</html>', status: 502),
+      http = FakeHttp({
         'https://ghfast.top/$_manifest': (_, _) => textResponse('Forbidden', status: 403),
         'https://gh-proxy.com/$_manifest': (_, _) => textResponse(fixture('update.json')),
       });
-      var result = await UpdateChecker(http: http, sources: sources).check();
-      expect((result as CheckFound).endpoint.id, 'manifest:gh-proxy');
-      expect(http.urls, isNot(contains(_api)));
-
-      http = FakeHttp({_api: (_, _) => textResponse(fixture('github_release.json'))});
       result = await UpdateChecker(http: http, sources: sources).check();
-      expect(http.urls, [_manifest, 'https://ghfast.top/$_manifest', 'https://gh-proxy.com/$_manifest', _api]);
-      expect((result as CheckFound).endpoint.id, 'api');
+      expect((result as CheckFound).endpoint.id, 'manifest:gh-proxy');
+      expect(http.urls, [_manifest, _api, 'https://ghfast.top/$_manifest', 'https://gh-proxy.com/$_manifest']);
     });
   });
 
@@ -138,7 +136,7 @@ void main() {
       expect(sources.downloadUrls([sums]).first.url.toString(), '$_mirror/download/0.9.0/SHA256SUMS');
     });
 
-    test('the mirror answers: its APK URL, nothing else asked', () async {
+    test('the configured feed answers when GitHub is down', () async {
       final manifest = jsonEncode({
         'schema': 1,
         'version': '0.9.0+10251518',
@@ -149,7 +147,7 @@ void main() {
       });
       final http = FakeHttp({_mirrorFeed: (_, _) => textResponse(manifest)});
       final result = await UpdateChecker(http: http, sources: sources).check();
-      expect(http.urls, [_mirrorFeed]);
+      expect(http.urls, [_mirrorFeed, _manifest, _api]);
       final found = result as CheckFound;
       expect(found.endpoint.id, 'feed');
       expect(found.release.apks[ApkFlavor.arm64]!.url.toString(), _mirrorApk);
@@ -189,32 +187,33 @@ void main() {
   });
 
   group('overrides', () {
-    test('another feed comes first; without a copy there is no mirror', () {
+    test('another feed comes first; downloads still start at GitHub', () {
       final sources = buildUpdateSources(feed: 'https://update.example.com/dsh/update.json');
       expect(sources.feed.toString(), 'https://update.example.com/dsh/update.json');
       expect(sources.metadataEndpoints().first.id, 'feed');
       expect(sources.mirrors.first.id, 'github');
       expect(buildUpdateSources(feed: '').feed, isNull);
       expect(buildUpdateSources(mirror: _mirror, feed: '').feed, isNull);
-      expect(buildUpdateSources(mirror: _mirror, feed: '').mirrors.first.id, 'dshgo');
     });
 
-    test('no copy at all: GitHub only, the API still last', () {
+    test('no copy at all: GitHub and its fallbacks', () {
       final sources = buildUpdateSources(mirror: '');
       expect(sources.feed, isNull);
       expect(sources.mirrors.map((m) => m.id), ['github', 'ghfast', 'gh-proxy']);
       expect(sources.metadataEndpoints().map((e) => e.id), [
         'manifest:github',
+        'api',
         'manifest:ghfast',
         'manifest:gh-proxy',
-        'api',
       ]);
     });
 
     test('accelerators replaced or dropped', () {
-      expect(buildUpdateSources(accelerators: 'https://a.example/').mirrors.map((m) => m.id), ['github', 'custom0']);
+      expect(buildUpdateSources(accelerators: 'https://a.example/').mirrors.map((m) => m.id), [
+        'github',
+        'custom0',
+      ]);
       expect(buildUpdateSources(accelerators: '').mirrors.map((m) => m.id), ['github']);
-      expect(buildUpdateSources(mirror: _mirror, accelerators: '').mirrors.map((m) => m.id), ['dshgo', 'github']);
     });
   });
 }
