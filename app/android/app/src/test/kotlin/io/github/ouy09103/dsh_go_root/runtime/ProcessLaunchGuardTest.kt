@@ -124,6 +124,12 @@ class ProcessLaunchGuardTest {
         diagnosticJavaOwner,
         // Only the standard fixed-argv self-update command, separately constrained below.
         updateJavaOwner,
+        // The root edition's single funnel for `su -c` children (argv from the caller, env and
+        // cwd applied by the funnel). Every bounded root command goes through it.
+        "app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/root/RootSpawn.kt",
+        // The root helper's own child: it runs the one fixed command the caller authorized,
+        // with stdin from /dev/null and stdout/stderr inherited so output streams straight back.
+        "app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/root/RootHelperMain.kt",
     )
     private val localHelper = "app/lib/remote/ssh/remote_shell.dart"
 
