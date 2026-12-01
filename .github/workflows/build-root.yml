@@ -114,7 +114,7 @@ jobs:
           } > app/android/key.properties
 
       - name: Build APK
-        run: bash tooling/build-apk.sh -f arm64 --build-name "$VERSION"
+        run: bash tooling/build-apk.sh -f arm64 --no-companion --build-name "$VERSION"
 
       - name: Release assets
         run: |
