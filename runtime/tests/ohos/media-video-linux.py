@@ -51,7 +51,7 @@ def main():
         product / 'runtime/tests/ohos/entry-ability-fixture.mjs',
         repo / 'app/ohos/entry/src/main/cpp/file_access.h',
         repo / 'app/ohos/entry/src/main/ets/plugins/FilesMediaPlugin.ets',
-        repo / 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/media/MediaVideoPlugin.kt',
+        repo / 'app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/media/MediaVideoPlugin.kt',
         repo / 'app/lib/media/video.dart', repo / 'app/lib/ui/chat/media/media_video_viewer.dart']
     sources += [embedding_lock, embedding_har]
     sources += [embedding / name for name in ('src/main/ets/view/TextureRegistry.ets',

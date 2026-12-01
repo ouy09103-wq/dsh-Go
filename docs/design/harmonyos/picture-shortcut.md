@@ -8,7 +8,7 @@
 
 ## 既有合同
 
-权威源是 `app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutPlugin.kt` 和 `app/lib/state/icon_shortcut_state.dart`。
+权威源是 `app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/icons/PictureShortcutPlugin.kt` 和 `app/lib/state/icon_shortcut_state.dart`。
 
 | 项目 | 保持的行为 |
 |---|---|

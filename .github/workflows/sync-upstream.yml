@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: v1.0.15-root
+          ref: v1.6.1-root
 
       - name: Configure git
         run: |
@@ -60,5 +60,5 @@ jobs:
             echo "conflicts remain, refusing to push"
             exit 1
           fi
-          git commit -m "Merge upstream ccch1mneyyy/dsh-Go main into v1.0.15-root"
+          git commit -m "Merge upstream ccch1mneyyy/dsh-Go main into v1.6.1-root"
           git push origin HEAD:refs/heads/upstream-sync

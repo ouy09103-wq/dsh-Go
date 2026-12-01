@@ -4,7 +4,7 @@ name: Phone shell tests
 
 on:
   push:
-    branches: [v1.0.15-root]
+    branches: ['v*-root']
     paths:
       - 'app/android/**'
       - 'app/lib/phone/**'

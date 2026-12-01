@@ -1,24 +1,24 @@
 # 构建带真 root 能力的 DSH Go Root APK（arm64）。
 #
-# 触发：推送到 v1.0.15-root 分支时自动跑；也可以手动 dispatch。
+# 触发：推送到 v*-root 分支（如 v1.6.1-root）时自动跑；也可以手动 dispatch。
 #
 # 流程：拉上游 release 里的预编译运行时（rootfs + proot jniLibs）到 runtime/out，
 # 再走官方 tooling/build-apk.sh，最后用 release_assets.py 出 update.json / SHA256SUMS。
 #
-# 包名 io.github.ccch1mneyyy.dsh_app，应用名「DSH Go Root」，可与原版共存安装。
+# 包名 io.github.ouy09103.dsh_go_root，应用名「DSH Go Root」，可与原版共存安装。
 # 没有配置 keystore secrets 时用 debug 签名，够自己装手机上试。
 name: Build root APK
 
 on:
   push:
-    branches: [v1.0.15-root]
+    branches: ['v*-root']
     paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
     inputs:
       version:
         description: 版本名（如 1.0.16-root.1）
         required: false
-        default: 1.2.0-root.1
+        default: 1.6.1-root.1
       draft:
         description: 发布为 draft release
         type: boolean
@@ -34,7 +34,7 @@ permissions:
 
 env:
   FLUTTER_VERSION: 3.47.7
-  VERSION: ${{ github.event.inputs.version || '1.2.0-root.1' }}
+  VERSION: ${{ github.event.inputs.version || '1.6.1-root.1' }}
   # 云端跑：走 google()/mavenCentral() 官方源。国内镜像在 Actions 上会 502。
   DSH_MAVEN_MIRRORS: '0'
 
@@ -83,7 +83,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xz-utils
-          bash tooling/fetch-runtime.sh arm64-v8a 1.2.0
+          bash tooling/fetch-runtime.sh arm64-v8a 1.6.1
           ls -la runtime/out/arm64-v8a/assets/runtime
           head -c 400 runtime/out/arm64-v8a/assets/runtime/manifest.json; echo
 

@@ -42,4 +42,4 @@ jobs:
           gradle-version: ${{ env.GRADLE_VERSION }}
       - name: Root unit tests
         working-directory: app/android
-        run: gradle --stacktrace :app:testArm64DebugUnitTest --tests 'io.github.ccch1mneyyy.dsh_app.root.*'
+        run: gradle --stacktrace :app:testArm64DebugUnitTest --tests 'io.github.ouy09103.dsh_go_root.root.*'
