@@ -175,6 +175,8 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         "tawcEngineActive" to (process?.executionMode == "tawcroot"),
         "tawcRecoveryAvailable" to (failure?.prootCompatibilityFailure == true && !currentModeSafe() &&
             tawcEngine().saved != true && tawcEngineUnavailable() == null),
+        // External MCP (see McpGuest): the saved server list the settings page draws,
+        // and whether this run actually mounted the overlay.
         "mcpServers" to McpGuest.serializeServers(McpGuest.parseServers(prefs.getString(K_MCP_SERVERS, null))).trim(),
         "mcpActive" to (process?.mcpMounted == true),
         "currentExecutionMode" to process?.executionMode,

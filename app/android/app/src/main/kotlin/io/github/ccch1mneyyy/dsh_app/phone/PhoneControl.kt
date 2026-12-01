@@ -930,6 +930,11 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     private fun captureStatus(): Map<String, Any?> {
         val value = linkedMapOf<String, Any?>(
             "enabled" to isEnabled(),
+            "rootShell" to rootShellEnabled(),
+            "rootPolicyMode" to rootPolicyMode().id,
+            // 授权到期时间与自动关掉的原因：设置页和胶囊都靠它说明「还剩多久」。
+            "rootShellUntil" to rootGrant.expiresAt(),
+            "rootShellOffReason" to (if (rootShellEnabled()) null else lastRootOffReason),
             "bridgeListening" to bridge.listening,
             "a11y" to linkedMapOf("enabled" to a11yEnabledInSettings(), "serviceConnected" to (PhoneRegistry.mainDriver != null)),
             "overlay" to (PhoneRegistry.overlayGate != null),
@@ -1080,6 +1085,56 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     // ── PhoneEnv ────────────────────────────────────────────────────────────────────
 
     override fun onTaskStarted(owner: PhoneTasks.Owner) = skillTrace.discard(PhoneTaskTrace.key(owner))
+    /** root 授权开关：带过期时间与连续失败计数，读一律走 RootGrant。 */
+    private val rootGrant: RootGrant get() = RootGrant(prefs)
+
+    /** 上次自动关掉开关的原因（expired / strikes）；开着时为 null。 */
+    private var lastRootOffReason: String? = null
+
+    /** 设置页的「启用 root」：关着时 shell 拒绝执行。 */
+    override fun rootShellEnabled(): Boolean {
+        val was = prefs.getBoolean("root_shell", false)
+        val now = rootGrant.enabled()
+        if (was && !now && lastRootOffReason == null) lastRootOffReason = "expired"
+        return now
+    }
+
+    /** 打开开关：记一个新的截止时间，并清掉失败计数。 */
+    fun setRootShell(on: Boolean) {
+        rootGrant.set(on)
+        if (on) lastRootOffReason = null
+        emitStatus()
+    }
+
+    /** root 命令的三档拦截档位。默认「放宽」。 */
+    override fun rootPolicyMode(): RootPolicyMode = rootGrant.mode()
+
+    fun setRootPolicyMode(mode: RootPolicyMode) {
+        rootGrant.setMode(mode)
+        emitStatus()
+    }
+
+    override fun appLabel(pkg: String): String? = runCatching {
+        app.packageManager.getApplicationLabel(app.packageManager.getApplicationInfo(pkg, 0)).toString()
+    }.getOrNull()
+
+    /** 只有 RootShell 自己落盘的文件算数：路径必须在本 App 的缓存目录里。 */
+    override fun shellSpillFile(path: String): java.io.File? {
+        val file = runCatching { java.io.File(path).canonicalFile }.getOrNull() ?: return null
+        val cache = runCatching { app.cacheDir.canonicalFile }.getOrNull() ?: return null
+        return file.takeIf { it.path.startsWith(cache.path + java.io.File.separator) && it.isFile }
+    }
+
+    /** 命令跑通了：清失败计数。 */
+    override fun noteRootSuccess() = rootGrant.recordSuccess()
+
+    /** 拿不到 root：累计失败，连续失败到上限就把开关自己关掉，免得一直弹授权。 */
+    override fun noteRootFailure(reason: String) {
+        if (rootGrant.recordFailure()) {
+            lastRootOffReason = "strikes"
+            emitStatus()
+        }
+    }
 
     override fun enabled(): Boolean = isEnabled()
 
@@ -1168,6 +1223,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         private const val K_ENABLED = "enabled"
         private const val K_LEARN_SKILLS = "learnPhoneSkills"
         private const val K_SKILL_PROMPT = "skillSavePrompt"
+
 
         /** Only master preference publication and the keeper's final settings writes share this lock. */
         internal val keeperSwitchLock = Any()

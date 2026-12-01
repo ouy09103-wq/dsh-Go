@@ -306,6 +306,25 @@ class PhoneController extends Notifier<PhoneState> {
 
   Future<PhoneResult> adbPair(String code, {int? port}) => _thenRefresh(_channel.adbPair(code, port: port));
 
+  /// 设置 › Root 权限。只翻一个开关，不重启引擎：`shell` 每次调用时现查。
+  ///
+  /// 写成功后立刻回读一次原生状态：授权到期、连续 3 次拿不到 root 都会让原生
+  /// 侧把开关关掉，界面照着回读结果画，就不会先亮起来再被下一次推送弹回去。
+  Future<bool> setRootShell(bool on) async {
+    final ok = await _channel.setRootShell(on);
+    if (!ref.mounted) return ok;
+    if (ok) await refreshStatus();
+    return ok;
+  }
+
+  /// Android Shell 页的 root 权限：三档拦截。同样以回读为准。
+  Future<bool> setRootPolicyMode(RootPolicyMode mode) async {
+    final ok = await _channel.setRootPolicyMode(mode);
+    if (!ref.mounted) return ok;
+    if (ok) await refreshStatus();
+    return ok;
+  }
+
   Future<PhoneResult> adbConnect({int? port}) => _thenRefresh(_channel.adbConnect(port: port));
 
   /// Changes one app's rule; false when the native side refused (nothing changes).

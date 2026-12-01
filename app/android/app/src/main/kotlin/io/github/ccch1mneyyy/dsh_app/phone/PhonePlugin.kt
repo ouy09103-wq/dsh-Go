@@ -205,7 +205,7 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                 val args = call.arguments as? Map<*, *>
                 val enabled = args?.get("enabled") as? Boolean
                 val backend = args?.get("backend") as? String
-                if (args?.keys != setOf("enabled", "backend") || enabled == null || backend !in setOf("shizuku", "adb")) {
+                if (args?.keys != setOf("enabled", "backend") || enabled == null || backend !in setOf("shizuku", "adb", "root")) {
                     result.success(mapOf("ok" to false, "errorCode" to "invalidArguments"))
                 } else if (enabled && !control.isEnabled()) {
                     result.success(mapOf("ok" to false, "errorCode" to "disabled"))
@@ -361,6 +361,24 @@ class PhonePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
                 val session = call.argument<String>("sessionId")?.takeIf { it.length in 1..200 }
                 if (session != null) PhoneThoughts.set(session, call.argument<String>("text"))
                 result.success(session != null)
+            }
+            // 设置 › Root 权限的开关：{on: bool}。只影响之后对 shell 的调用。
+            // 写完立刻回推一次状态：界面拿到的就是落盘后的真相，不会先亮再弹回去。
+            "setRootShell" -> {
+                control.setRootShell(call.argument<Boolean>("on") ?: false)
+                control.emitStatus()
+                result.success(true)
+            }
+            // Android Shell 页的 root 权限：三档拦截（strict / relaxed / full）。
+            "setRootPolicyMode" -> {
+                val mode = call.argument<String>("mode")
+                if (mode == null || RootPolicyMode.entries.none { it.id == mode }) {
+                    result.success(false)
+                } else {
+                    control.setRootPolicyMode(RootPolicyMode.parse(mode))
+                    control.emitStatus()
+                    result.success(true)
+                }
             }
             else -> result.notImplemented()
         }

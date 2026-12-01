@@ -1,6 +1,8 @@
 package io.github.ccch1mneyyy.dsh_app.phone
 
+import io.github.ccch1mneyyy.dsh_app.phone.background.BoundedShell
 import io.github.ccch1mneyyy.dsh_app.phone.background.Reasons
+import io.github.ccch1mneyyy.dsh_app.phone.background.RootShell
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneTaskTrace
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillReplaySelections
 import io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillOutcomes
@@ -39,6 +41,17 @@ interface PhoneEnv {
      * Cleanup may outlive the active Owner; it must never adopt a successor's resource.
      */
     fun beforeHandoff(screen: PhoneScreen, owner: PhoneTasks.Owner): String? = null
+    /** 聊天页的「启用 root」开关。关着时 shell 工具拒绝执行。 */
+    fun rootShellEnabled(): Boolean = false
+    /** root 命令的三档拦截档位，默认「放宽」。 */
+    fun rootPolicyMode(): RootPolicyMode = RootPolicyMode.DEFAULT
+    fun appLabel(pkg: String): String? = null
+
+    /** 上一次 `shell` 落盘的完整输出文件；null 表示 path 不是它自己的临时文件。 */
+    fun shellSpillFile(path: String): java.io.File? = null
+    fun noteRootSuccess() = Unit
+    fun noteRootFailure(reason: String) = Unit
+
     fun sleep(ms: Long) = Thread.sleep(ms)
 }
 
@@ -58,6 +71,8 @@ class PhoneCore(
     },
 ) {
     private val ui: PhoneUiText get() = env.uiText()
+    private val rootPolicy = RootCommandPolicy()
+    private val shellBudget = ShellBudget()
     val safety = SafetyGate(env::policies, tasks, env::gate, uiText = env.uiText())
 
     // An abandoned body may overlap a later execution of the same Owner. Keep its display
@@ -388,6 +403,8 @@ class PhoneCore(
                 PhoneToolCatalog.TAP, PhoneToolCatalog.TYPE, PhoneToolCatalog.SCROLL, PhoneToolCatalog.TAP_XY -> act(name, a, scope, owner)
                 PhoneToolCatalog.KEY -> key(a, owner)
                 PhoneToolCatalog.HANDOFF -> handoff(a, scope, owner)
+                PhoneToolCatalog.SHELL -> shell(a, scope, owner)
+                PhoneToolCatalog.SHELL_READ -> shellRead(a, owner)
                 // l10n:keep agent tool result
                 else -> Out("没有这个手机工具：$name", error = true)
             }
@@ -1338,6 +1355,116 @@ class PhoneCore(
             }
         } catch (e: Throwable) { skillTrace.fail(ticket); throw e }
     }
+
+    /**
+     * root shell：经 su 执行一条命令。放不放行由聊天页的「启用 root」开关决定。
+     *
+     * 执行交给 [RootShell]：输出写临时文件而不是管道（超过 64 KiB 时管道会填满、子进程阻塞、
+     * waitFor 等到超时再杀掉一个其实已经跑完的命令），超时杀整棵进程树，并且认得出 PRoot 里
+     * 那个答 uid=0 却没有真 root 权限的假 su。
+     */
+    private fun shell(a: Args, scope: SerialWorker.Scope, owner: PhoneTasks.Owner): Out {
+        if (!current(owner)) return stoppedOut("shell")
+        if (!env.rootShellEnabled()) return rootOff("shell")
+        val command = a.str("command")?.takeIf { it.isNotBlank() }
+            ?: return Out("shell 需要 command：要执行的命令。", error = true, summary = "shell",
+                decision = "refused:no-command")
+        val timeoutMs = (a.int("timeoutMs") ?: RootShell.DEFAULT_TIMEOUT_MS.toInt()).toLong()
+        // 三档拦截：严格档走手机操控那套规则；放宽档只拦不可逆的操作；
+        // 完全放宽档不再看命令内容。档位在 Android Shell 页的 root 权限里改。
+        val mode = env.rootPolicyMode()
+        // 三个档位都拦不可逆的操作：做下去回不来，谁选的档位都一样。
+        IrreversibleCommands.hit(command)?.let { hit ->
+            return Out(
+                "这条命令里有不可逆的操作（$hit）：格式化、刷机、清数据这类做下去回不来的事，"
+                    + "root 通道在任何档位下都不执行。确实要做请由用户自己在 root shell 里动手。",
+                error = true, summary = "shell", decision = "refused:irreversible",
+            )
+        }
+        if (mode == RootPolicyMode.STRICT) {
+            val verdict = rootPolicy.judge(command, env.policies()) { pkg -> env.appLabel(pkg) }
+            if (verdict is RootCommandPolicy.Verdict.Refuse) {
+                return Out(verdict.message, error = true, summary = "shell",
+                    decision = "refused:${verdict.rule}")
+            }
+            if (verdict is RootCommandPolicy.Verdict.Confirm) {
+                val names = verdict.packages.joinToString("、") { env.appLabel(it) ?: it }
+                val sentence = "以 root 执行这条命令，动到「$names」（这个应用每次写入都要确认）：\n$command"
+                val asked = safety.resolve(
+                    safety.confirmation(sentence, verdict.packages.first(), names, verdict.reason), scope, owner)
+                if (asked is SafetyGate.Result.No) {
+                    return Out(asked.message, error = true, summary = "shell", decision = asked.decision)
+                }
+            }
+        }
+        if (!shellBudget.tryAcquire()) {
+            return Out(
+                "root 命令太密了：每任务每分钟最多 ${ShellBudget.PER_MINUTE} 条。把这次要做的合成一条命令，或等一会儿再试。",
+                error = true, summary = "shell", decision = "refused:rate-limit",
+            )
+        }
+        val output = try {
+            RootShell.run(command, timeoutMs)
+        } finally {
+            shellBudget.release()
+        }
+        // 只有「拿不到 root」才算掉授权；命令跑了但退出码非零是命令本身的问题。
+        if (output.failure == null) env.noteRootSuccess() else env.noteRootFailure(output.failure)
+        val decision = when {
+            output.failure != null -> "refused:no-root"
+            output.timedOut -> "timeout"
+            output.exitCode == 0 -> "ok"
+            else -> "failed"
+        }
+        return Out(
+            RootShell.describe(command, output),
+            error = output.failure != null || output.exitCode != 0,
+            summary = "shell",
+            decision = decision,
+        )
+    }
+
+    /** 接着读上一次 shell 落盘的完整输出。偏移和长度都按字符算。 */
+    private fun shellRead(a: Args, owner: PhoneTasks.Owner): Out {
+        if (!current(owner)) return stoppedOut("shell_read")
+        val path = a.str("path")?.takeIf { it.isNotBlank() }
+            ?: return Out("shell_read 需要 path：上一次 shell 结果里给出的输出文件。", error = true,
+                summary = "shell_read", decision = "refused:no-path")
+        val offset = (a.int("offset") ?: 0).coerceAtLeast(0)
+        val length = (a.int("length") ?: 8_000).coerceIn(1, 32_000)
+        // Only files the root shell itself spilled count: the host owns that check, so this can't
+        // become an arbitrary file read.
+        val file = env.shellSpillFile(path)
+            ?: return Out("只能读 shell 自己落盘的输出文件：把上一次 shell 结果里给出的路径原样传进来。",
+                error = true, summary = "shell_read", decision = "refused:path")
+        if (!file.isFile) return Out("没有这个输出文件：$path。可能已经被清理了，重新跑一次命令。",
+            error = true, summary = "shell_read", decision = "refused:missing")
+        val text = runCatching {
+            java.io.RandomAccessFile(file, "r").use { raf ->
+                val total = raf.length()
+                val start = offset * 4L
+                if (start >= total) return@use ""
+                raf.seek(start)
+                val want = ((length + 1) * 4).toInt().coerceAtMost((total - start).toInt())
+                val buf = ByteArray(want)
+                val read = raf.read(buf)
+                String(buf, 0, read.coerceAtLeast(0), Charsets.UTF_8).take(length + 1)
+            }
+        }.getOrElse { return Out("读不了 $path：${it.message ?: it.javaClass.simpleName}", error = true,
+            summary = "shell_read", decision = "failed") }
+        if (text.isEmpty()) return Out("已经读到末尾了（offset=$offset）。", summary = "shell_read", decision = "ok")
+        val more = text.length > length
+        val body = if (more) text.take(length) else text
+        return Out(
+            body + if (more) "\n[还有，用 offset=${offset + length} 接着读]" else "",
+            summary = "shell_read", decision = "ok",
+        )
+    }
+
+    private fun rootOff(tool: String): Out = Out(
+        "root 未启用：请用户先在聊天页输入框上方点「启用 root」，再调用 $tool。",
+        error = true, summary = tool, decision = "refused:root-off",
+    )
 
     private fun handoff(a: Args, scope: SerialWorker.Scope, owner: PhoneTasks.Owner): Out {
         if (!current(owner)) return stoppedOut("handoff")
