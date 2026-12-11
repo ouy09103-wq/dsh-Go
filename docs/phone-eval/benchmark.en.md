@@ -84,4 +84,4 @@ Text fallback supplies synthetic `LocalOcrResult` values and a declared admitted
 
 Baseline `EventClock` binds directly to Android `SystemClock`, `Looper` and `Object.wait`. Ordinary actions use its simulated 1500 ms first-event deadline, 300 ms quiet interval and 3000 ms total cap. At a deadline tie the simulator delivers events before checking the deadline; Android scheduling does not guarantee this ordering. The suite does not execute Android `EventClock`, Binder, native input readback, a recognition engine, screenshots, actual background screens or platform scheduling, and cannot establish real-device speed or error rates.
 
-The driver's wait and request policies are replaceable; production `RuntimeWaiter` and batched `run` regression tests live under `app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/phone/benchmark/`.
+The driver's wait and request policies are replaceable; production `RuntimeWaiter` and batched `run` regression tests live under `app/android/app/src/test/kotlin/io/github/ouy09103/dsh_go_root/phone/benchmark/`.

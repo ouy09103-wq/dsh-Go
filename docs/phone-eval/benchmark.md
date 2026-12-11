@@ -84,4 +84,4 @@ gradle :app:testArm64DebugUnitTest \
 
 基底 `EventClock` 直接绑定 Android 的 `SystemClock`、`Looper` 与 `Object.wait`，普通动作使用其首事件 1500 ms、静默间隔 300 ms、总上限 3000 ms 的离散事件语义。事件与截止时刻相同时，模拟器先交付该时刻事件；真实 Android 调度不保证这个顺序。模拟器没有执行 Android `EventClock`、Binder、真实输入回读、识别引擎、截图、实际后台屏或平台线程调度，不能由此推出真机速度或错误率。
 
-等待策略与请求策略是模拟驱动的可替换参数，生产 `RuntimeWaiter` 与批量 `run` 回归单测见 `app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/phone/benchmark/`。
+等待策略与请求策略是模拟驱动的可替换参数，生产 `RuntimeWaiter` 与批量 `run` 回归单测见 `app/android/app/src/test/kotlin/io/github/ouy09103/dsh_go_root/phone/benchmark/`。

@@ -13,8 +13,8 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-PHONE = "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/"
-BENCHMARK = "app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/phone/benchmark/"
+PHONE = "app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/phone/"
+BENCHMARK = "app/android/app/src/test/kotlin/io/github/ouy09103/dsh_go_root/phone/benchmark/"
 
 
 def main():
