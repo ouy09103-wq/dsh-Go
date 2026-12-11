@@ -64,7 +64,7 @@ try:
         'store-symlink', 'candidate-symlink',
     ]]
     for probe, case in cases:
-        command = ['java', '-cp', str(jar), 'io.github.ouy09103.dsh_go_root.runtime.' + probe,
+        command = ['java', '-cp', str(jar), 'io.github.ccch1mneyyy.dsh_app.runtime.' + probe,
                    str(owned), case]
         start = datetime.now(timezone.utc).isoformat()
         result = subprocess.run(command, env={'PATH': '/usr/bin:/bin', 'HOME': str(owned)}, cwd=owned,

@@ -1,4 +1,4 @@
 // Run with the repository's unchanged PhoneToolCatalog.kt and Json.kt.
-import io.github.ouy09103.dsh_go_root.phone.PhoneToolCatalog
-import io.github.ouy09103.dsh_go_root.phone.Json
+import io.github.ccch1mneyyy.dsh_app.phone.PhoneToolCatalog
+import io.github.ccch1mneyyy.dsh_app.phone.Json
 fun main() { print(Json.write(PhoneToolCatalog.listJson())) }

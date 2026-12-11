@@ -32,13 +32,13 @@ abstract class SideShortcuts : DefaultTask() {
 
     @TaskAction
     fun write() {
-        val main = "android:targetPackage=\"io.github.ouy09103.dsh_go_root\""
+        val main = "android:targetPackage=\"io.github.ccch1mneyyy.dsh_app\""
         val text = source.get().asFile.readText()
         check(main in text) { "shortcuts.xml no longer names the package as $main" }
         val out = outputDir.get().asFile.resolve("xml")
         out.mkdirs()
         out.resolve("shortcuts.xml").writeText(
-            text.replace(main, "android:targetPackage=\"io.github.ouy09103.dsh_go_root${suffix.get()}\""))
+            text.replace(main, "android:targetPackage=\"io.github.ccch1mneyyy.dsh_app${suffix.get()}\""))
     }
 }
 
@@ -58,7 +58,7 @@ fun buildMinuteVersionCode(): Int {
 }
 
 android {
-    namespace = "io.github.ouy09103.dsh_go_root"
+    namespace = "io.github.ccch1mneyyy.dsh_app"
     compileSdk = flutter.compileSdkVersion
     // The device tests under src/androidTest are AndroidTestCase tests; these platform libraries
     // carry that API (no longer in android.jar). Device-test classpath only.
@@ -72,7 +72,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.ouy09103.dsh_go_root"
+        applicationId = "io.github.ccch1mneyyy.dsh_app"
         if (sideBuild) applicationIdSuffix = sideSuffix
         manifestPlaceholders["appLabel"] = if (sideBuild) "DSH Go Root 测试" else "DSH Go Root"
         // java.nio.file (symlinks while unpacking the rootfs) needs API 26.

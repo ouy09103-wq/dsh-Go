@@ -5,7 +5,7 @@
 # 流程：拉上游 release 里的预编译运行时（rootfs + proot jniLibs）到 runtime/out，
 # 再走官方 tooling/build-apk.sh，最后用 release_assets.py 出 update.json / SHA256SUMS。
 #
-# 包名 io.github.ouy09103.dsh_go_root，应用名「DSH Go Root」，可与原版共存安装。
+# 包名 io.github.ccch1mneyyy.dsh_app，应用名「DSH Go Root」，可与原版共存安装。
 # 没有配置 keystore secrets 时用 debug 签名，够自己装手机上试。
 name: Build root APK
 
