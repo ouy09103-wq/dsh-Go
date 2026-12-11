@@ -252,8 +252,10 @@ final companionPackNameProvider = FutureProvider.autoDispose<String?>((ref) asyn
   try {
     final store = await ref.watch(companionFloatStoreProvider)();
     // A pack installed or removed anywhere (the room, the workshop) renames her.
-    final changes = store.revisions.listen((_) => ref.invalidateSelf());
-    ref.onDispose(changes.cancel);
+    if (ref.mounted) {
+      final changes = store.revisions.listen((_) => ref.invalidateSelf());
+      ref.onDispose(changes.cancel);
+    }
     return (await store.character()).name;
   } on Object {
     return null;

@@ -104,7 +104,10 @@ class _InstalledPluginsSliverState extends ConsumerState<InstalledPluginsSliver>
     final pending = [
       for (final job in jobs.values)
         if (!view.readOnly &&
-            job.isActive &&
+            (job.isActive ||
+                (job.request.localArchive &&
+                    job.phase == PluginInstallPhase.failed &&
+                    job.failure?.canApproveBuilds == true)) &&
             !listed.contains(job.request.name) &&
             matches([job.request.name, ?job.request.title]))
           job,
@@ -245,7 +248,7 @@ class BundleTile extends ConsumerWidget {
     return Semantics(
       button: !readOnly,
       child: ListPageRow(
-        leading: PluginAvatar(name: bundle.name, title: title, icon: bundle.meta?.icon),
+        leading: ExcludeSemantics(child: PluginAvatar(name: bundle.name, title: title, icon: bundle.meta?.icon)),
         leadingWidth: 40,
         title: title,
         titleStyle: pluginRowTitle(context),
@@ -275,20 +278,23 @@ class _PendingTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final title = job.request.title ?? job.request.name;
+    final awaitingApproval = job.phase == PluginInstallPhase.failed;
     return ListPageRow(
       leading: PluginAvatar(name: job.request.name, title: title),
       leadingWidth: 40,
       title: title,
       titleStyle: pluginRowTitle(context),
       subtitle: job.phaseLabel,
-      trailing: job.cancellable
+      trailing: awaitingApproval || job.cancellable
           ? TextButton(
               style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              onPressed: () => unawaited(ref.read(pluginInstallsProvider.notifier).cancel(job.request.name)),
-              child: Text(l10n.commonCancel),
+              onPressed: awaitingApproval
+                  ? () => unawaited(approveBuildsAndRetry(context, job))
+                  : () => unawaited(ref.read(pluginInstallsProvider.notifier).cancel(job.request.name)),
+              child: Text(awaitingApproval ? l10n.hubPluginAllowBuilds : l10n.commonCancel),
             )
           : const SizedBox.square(
               dimension: 18,

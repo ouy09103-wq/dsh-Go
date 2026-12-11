@@ -19,6 +19,7 @@ class _Store extends CompanionPackStore {
   final hooks = <Future<void> Function()>[];
   int version = 0;
   String? problem;
+  String? name = 'Fin';
   Future<String?> Function()? check;
 
   @override int get revision => version;
@@ -27,6 +28,10 @@ class _Store extends CompanionPackStore {
     hooks.add(hook);
     return () => hooks.remove(hook);
   }
+
+  @override
+  Future<CompanionCharacter> character() async => CompanionCharacter(name: name);
+
   @override Future<String?> unavailableReason() {
     log.add('check');
     return check?.call() ?? Future.value(problem);
@@ -194,6 +199,50 @@ void main() {
     expect(calls, 2);
     reopened.close();
     await container.pump();
+  });
+
+  for (final consumer in ['listener', 'future read']) {
+    test('a late pack name store does not subscribe after its $consumer is gone', () async {
+      final gate = Completer<CompanionPackStore>();
+      final container = ProviderContainer(
+        retry: (_, _) => null,
+        overrides: [companionFloatStoreProvider.overrideWithValue(() => gate.future)],
+      );
+      addTearDown(container.dispose);
+      final listener = consumer == 'listener' ? container.listen(companionPackNameProvider, (_, _) {}) : null;
+      final reading = container.read(companionPackNameProvider.future);
+      // Observe the retired Future without requiring a particular delivery outcome.
+      unawaited(reading.then<void>((_) {}, onError: (Object _) {}));
+      listener?.close();
+      await container.pump();
+      expect(container.exists(companionPackNameProvider), isFalse);
+
+      gate.complete(h.store);
+      await pumpEventQueue();
+      expect(h.store.events.hasListener, isFalse);
+    });
+  }
+
+  test('an active pack name refreshes on revision and releases its subscription', () async {
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [companionFloatStoreProvider.overrideWithValue(() async => h.store)],
+    );
+    addTearDown(container.dispose);
+    final listener = container.listen(companionPackNameProvider, (_, _) {});
+    expect(await container.read(companionPackNameProvider.future), 'Fin');
+    expect(h.store.events.hasListener, isTrue);
+
+    h.store.name = 'Bea';
+    h.store.events.add(++h.store.version);
+    await container.pump();
+    expect(await container.read(companionPackNameProvider.future), 'Bea');
+    expect(h.store.events.hasListener, isTrue);
+
+    listener.close();
+    await container.pump();
+    expect(container.exists(companionPackNameProvider), isFalse);
+    expect(h.store.events.hasListener, isFalse);
   });
 
   test('a page opened after deselection is closed without exposing its capability', () async {
