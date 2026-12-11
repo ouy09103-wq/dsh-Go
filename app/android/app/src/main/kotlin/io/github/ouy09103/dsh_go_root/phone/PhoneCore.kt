@@ -3260,7 +3260,6 @@ class PhoneCore(
             else -> 30_000L
         }
     }
-}
     /**
      * root shell：经 su 执行一条命令。放不放行由聊天页的「启用 root」开关决定。
      *
@@ -3371,3 +3370,4 @@ class PhoneCore(
         error = true, summary = tool, decision = "refused:root-off",
     )
 
+}
