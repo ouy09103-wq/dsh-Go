@@ -28,7 +28,7 @@ CASES = tuple(sorted((
 )))
 EXCLUDED = "login-code-refused-handoff"
 MANDATORY = (("A", 200, 200), ("B", 2000, 500), ("C", 5000, 800), ("D", 8000, 1200))
-NATIVE_MAIN = "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDelayBenchmark"
+NATIVE_MAIN = "io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDelayBenchmark"
 
 
 def points_for(suite, requested=()):

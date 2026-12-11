@@ -113,7 +113,7 @@ def diagnostics_constants(source):
         if len(matches) != 1:
             raise CatalogError(f'DiagnosticsTool: expected one literal {label} declaration')
         declarations.append(matches[0])
-    return ('package io.github.ccch1mneyyy.dsh_app.phone\n'
+    return ('package io.github.ouy09103.dsh_go_root.phone\n'
             'object DiagnosticsTool {\n' + '\n'.join(declarations) + '\n}\n')
 
 

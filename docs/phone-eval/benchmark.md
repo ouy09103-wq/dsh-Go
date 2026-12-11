@@ -13,7 +13,7 @@
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarkTest' \
+  --tests 'io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDeviceBenchmarkTest' \
   -x :app:compileFlutterBuildArm64Debug
 ```
 

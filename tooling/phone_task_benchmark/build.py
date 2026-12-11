@@ -61,7 +61,7 @@ def main():
         text = source(reasons_path).decode()
         block = text[text.index("object Reasons {"):]
         block = block[:re.search(r"(?m)^}", block).end()]
-        reasons = "package io.github.ccch1mneyyy.dsh_app.phone.background\n\n" + block + "\n"
+        reasons = "package io.github.ouy09103.dsh_go_root.phone.background\n\n" + block + "\n"
         reasons_file = dest / "Reasons.kt"
         reasons_file.write_text(reasons)
         files.append(str(reasons_file))
@@ -69,7 +69,7 @@ def main():
         # These 25 scenarios do not invoke the Android skill service. Only its
         # client token type is needed by the real task/session interfaces.
         unused = dest / "UnusedPhoneSkillDrafts.kt"
-        unused.write_text("package io.github.ccch1mneyyy.dsh_app.phone.skills\n"
+        unused.write_text("package io.github.ouy09103.dsh_go_root.phone.skills\n"
                           "internal class PhoneSkillDrafts { class Client internal constructor(internal val issuer: Any) { internal var active = true } }\n")
         files.append(str(unused))
         manifest.append(record("compile-only/UnusedPhoneSkillDrafts.kt", unused.read_bytes()))

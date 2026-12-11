@@ -51,5 +51,5 @@
 ```bash
 (cd app && flutter test test/phone/)
 # Android JVM 基准与解析单测（需 JDK + Android SDK）：
-(cd app/android && ./gradlew :app:testDebugUnitTest --tests "io.github.ccch1mneyyy.dsh_app.phone.*")
+(cd app/android && ./gradlew :app:testDebugUnitTest --tests "io.github.ouy09103.dsh_go_root.phone.*")
 ```

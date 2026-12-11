@@ -2,7 +2,7 @@ DSH Go **Root** @VERSION@ —— 个人 fork，含 root `shell` 工具。
 
 - 已同步上游 ccch1mneyyy/dsh-Go 到 **1.6.1**，运行时 1.6.1
 - 不含内置 frida（代码、模块、打包步骤都已移除）
-- 包名 `io.github.ccch1mneyyy.dsh_app`，应用名「DSH Go Root」，**可与原版同时安装**
+- 包名 `io.github.ouy09103.dsh_go_root`，应用名「DSH Go Root」，**可与原版同时安装**
 - arm64 · Android 8.0（API 26）以上
 
 **跟着上游 1.3 – 1.6.1 一起带来的**

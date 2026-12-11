@@ -27,10 +27,10 @@ python3 app/tool/pet_actions_probe.py --serial emulator-5556 --check-hardware
 # 3. 构建并安装到 Android 35 x86_64 模拟器（720x1280 竖屏）
 tooling/build-apk.sh --debug -f x64 -t lib/dev/pet_actions_probe_main.dart
 adb -s emulator-5556 install -r app/build/app/outputs/flutter-apk/app-x64-debug.apk
-adb -s emulator-5556 shell appops set io.github.ccch1mneyyy.dsh_app SYSTEM_ALERT_WINDOW allow
-adb -s emulator-5556 shell pm grant io.github.ccch1mneyyy.dsh_app android.permission.RECORD_AUDIO
-adb -s emulator-5556 shell am force-stop io.github.ccch1mneyyy.dsh_app
-adb -s emulator-5556 shell monkey -p io.github.ccch1mneyyy.dsh_app -c android.intent.category.LAUNCHER 1
+adb -s emulator-5556 shell appops set io.github.ouy09103.dsh_go_root SYSTEM_ALERT_WINDOW allow
+adb -s emulator-5556 shell pm grant io.github.ouy09103.dsh_go_root android.permission.RECORD_AUDIO
+adb -s emulator-5556 shell am force-stop io.github.ouy09103.dsh_go_root
+adb -s emulator-5556 shell monkey -p io.github.ouy09103.dsh_go_root -c android.intent.category.LAUNCHER 1
 python3 app/tool/pet_actions_probe.py --serial emulator-5556 --output /tmp/pet-actions-probe-result.json
 ```
 
@@ -51,7 +51,7 @@ python3 app/tool/pet_actions_probe.py --serial emulator-5556 --output /tmp/pet-a
 
 ```bash
 export ANDROID_SERIAL=emulator-5556
-pkg=io.github.ccch1mneyyy.dsh_app
+pkg=io.github.ouy09103.dsh_go_root
 probe() { adb shell am broadcast -a "$pkg.ICON_PROBE" -p "$pkg" "$@"; }
 
 # 常规切换与回到桌面清理
