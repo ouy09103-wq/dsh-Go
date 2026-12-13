@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 版本名（如 1.9.1-root.2）
+        description: 版本名（如 1.9.1-root.3）
         required: false
-        default: 1.9.1-root.1
+        default: 1.9.1-root.3
       draft:
         description: 发布为 draft release
         type: boolean
@@ -34,7 +34,7 @@ permissions:
 
 env:
   FLUTTER_VERSION: 3.47.7
-  VERSION: ${{ github.event.inputs.version || '1.9.1-root.1' }}
+  VERSION: ${{ github.event.inputs.version || '1.9.1-root.3' }}
   # 云端跑：走 google()/mavenCentral() 官方源。国内镜像在 Actions 上会 502。
   DSH_MAVEN_MIRRORS: '0'
 
