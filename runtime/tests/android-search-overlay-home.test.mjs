@@ -12,7 +12,7 @@ const load = (name, file = 'index') => import(pathToFileURL(join(base, name, 'li
 const { parseEntryYaml } = await load('cordis-plugin-include');
 const { interpolate } = await load('cordis-plugin-loader');
 const { dshHomePath } = await load('dsh-home-paths');
-const source = await readFile(new URL('../../app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/SessionSearchGuest.kt', import.meta.url), 'utf8');
+const source = await readFile(new URL('../../app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/runtime/SessionSearchGuest.kt', import.meta.url), 'utf8');
 // writeFiles writes this raw constant unchanged; reject Kotlin interpolation in this extraction.
 const templates = [...source.matchAll(/\bval PATCH_YAML = """([\s\S]*?)"""/gu)];
 assert.equal(templates.length, 1);

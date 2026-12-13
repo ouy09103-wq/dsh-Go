@@ -46,7 +46,7 @@ class _TestRuntime extends LocalRuntimeController {
          'safShareAvailable': safShareAvailable,
          'workspaceShareEnabled': workspaceShareEnabled,
          'rootMaintenanceEnabled': rootMaintenanceEnabled,
-         'documentsAuthority': 'io.github.ccch1mneyyy.dsh_app.documents',
+         'documentsAuthority': 'io.github.ouy09103.dsh_go_root.documents',
          'failure': ?failure,
        };
 
@@ -155,12 +155,12 @@ void main() {
       'safShareAvailable': true,
       'workspaceShareEnabled': true,
       'rootMaintenanceEnabled': true,
-      'documentsAuthority': 'io.github.ccch1mneyyy.dsh_app.test.documents',
+      'documentsAuthority': 'io.github.ouy09103.dsh_go_root.test.documents',
     });
     expect(parsed.safShareAvailable, isTrue);
     expect(parsed.workspaceShareEnabled, isTrue);
     expect(parsed.rootMaintenanceEnabled, isTrue);
-    expect(parsed.documentsAuthority, 'io.github.ccch1mneyyy.dsh_app.test.documents');
+    expect(parsed.documentsAuthority, 'io.github.ouy09103.dsh_go_root.test.documents');
   });
 
   test('EngineControl blocks auto-start, ensureStarted, and restart during root maintenance', () async {

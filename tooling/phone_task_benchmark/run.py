@@ -74,7 +74,7 @@ async def scenario_run(scenario, args):
     try:
         native = await JsonPeer.start([
             *native_command(args),
-            "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneTaskBenchmarkPeer", scenario,
+            "io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneTaskBenchmarkPeer", scenario,
             *(["--hold-loading"] if args.hold_loading else []),
         ], from_native, stderr=native_log)
         dart = await JsonPeer.start([

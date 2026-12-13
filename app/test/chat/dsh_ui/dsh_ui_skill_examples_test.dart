@@ -13,7 +13,7 @@ import 'package:dsh_app/ui_config/ui_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _skillDir = 'assets/skills/dsh-go-visual';
-const _kotlin = 'android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetup.kt';
+const _kotlin = 'android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/runtime/GuestSetup.kt';
 const _swift = 'ios/Runner/EngineChannel.swift';
 const _arkts = 'ohos/entry/src/main/ets/runtime/RuntimeController.ets';
 

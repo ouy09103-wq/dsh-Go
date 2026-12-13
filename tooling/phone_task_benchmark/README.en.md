@@ -26,16 +26,16 @@ python3 tooling/phone_task_benchmark/build.py \
   --out "$TASK_BENCH_BUILD" --kotlinc /path/to/kotlinc --dart /path/to/dart \
   --packages app/.dart_tool/package_config.json --kotlin-heap-mib 256
 java -Xmx192m -cp "$TASK_BENCH_BUILD/benchmark.jar" \
-  io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarksKt \
+  io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDeviceBenchmarksKt \
   --runtime > "$TASK_BENCH_BUILD/single.tsv"
 java -Xmx192m -cp "$TASK_BENCH_BUILD/benchmark.jar" \
-  io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarksKt \
+  io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDeviceBenchmarksKt \
   --runtime --plans > "$TASK_BENCH_BUILD/run.tsv"
 java -Xmx192m -cp "$TASK_BENCH_BUILD/benchmark.jar" \
-  io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarksKt \
+  io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDeviceBenchmarksKt \
   --runtime --time-accounting > "$TASK_BENCH_BUILD/single-time.json"
 java -Xmx192m -cp "$TASK_BENCH_BUILD/benchmark.jar" \
-  io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarksKt \
+  io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneDeviceBenchmarksKt \
   --runtime --plans --time-accounting > "$TASK_BENCH_BUILD/run-time.json"
 python3 tooling/phone_task_benchmark/run.py \
   --build "$TASK_BENCH_BUILD" --dart /path/to/dart \

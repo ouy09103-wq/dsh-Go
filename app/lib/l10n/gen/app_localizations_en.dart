@@ -35698,4 +35698,172 @@ class L10nEn extends L10n {
   @override
   String get workspaceRecoveryFailed =>
       'Operation didn’t finish. Check engine status and logs; this page reflects the active mode.';
+
+  @override
+  String get androidShellRoot => 'Root';
+
+  @override
+  String get androidShellRootChanged => 'Could not change the policy: the native channel is not connected.';
+
+  @override
+  String get androidShellRootCommand => 'Run a root command';
+
+  @override
+  String get androidShellRootCommandHint => 'su -c \"…\"';
+
+  @override
+  String get androidShellRootCommandRun => 'Run as root';
+
+  @override
+  String get androidShellRootDomainUnknown =>
+
+  @override
+  String get androidShellRootHint =>
+
+  @override
+  String get androidShellRootHostFailed =>
+
+  @override
+  String get androidShellRootLinux => 'Linux environment (rootfs)';
+
+  @override
+  String get androidShellRootLinuxMissing => 'Not unpacked';
+
+  @override
+  String get androidShellRootLinuxNote =>
+
+  @override
+  String get androidShellRootLinuxReady => 'Ready';
+
+  @override
+  String get androidShellRootManager => 'Root manager';
+
+  @override
+  String get androidShellRootNoSu => 'No su detected';
+
+  @override
+  String get androidShellRootNotGranted =>
+
+  @override
+  String get androidShellRootNotRoot =>
+
+  @override
+  String get androidShellRootOutput => 'Output';
+
+  @override
+  String get androidShellRootOutputClear => 'Clear';
+
+  @override
+  String get androidShellRootOutputCopy => 'Copy output';
+
+  @override
+  String get androidShellRootPermission => 'Root permission';
+
+  @override
+  String get androidShellRootPermissionHint =>
+
+  @override
+  String get androidShellRootPolicy => 'Command policy';
+
+  @override
+  String get androidShellRootPolicyFull => 'Fully relaxed';
+
+  @override
+  String get androidShellRootPolicyFullHint =>
+
+  @override
+  String get androidShellRootPolicyRelaxed => 'Relaxed (default)';
+
+  @override
+  String get androidShellRootPolicyRelaxedHint =>
+
+  @override
+  String get androidShellRootPolicyStrict => 'Strict';
+
+  @override
+  String get androidShellRootPolicyStrictHint =>
+
+  @override
+  String get androidShellRootPolicyWarn =>
+
+  @override
+  String get androidShellRootPolicyWarnFull =>
+
+  @override
+  String get androidShellRootProbe => 'Request root (id -u)';
+
+  @override
+  String get androidShellRootProbeRun => 'Tap to run';
+
+  @override
+  String get androidShellRootReading => 'Reading…';
+
+  @override
+  String get androidShellRootRiskBody =>
+
+  @override
+  String get androidShellRootRiskTitle => 'Enable root?';
+
+  @override
+  String get androidShellRootShell => 'Persistent root shell';
+
+  @override
+  String get androidShellRootShellClose => 'Close root shell';
+
+  @override
+  String get androidShellRootShellClosed => 'Root shell closed';
+
+  @override
+  String get androidShellRootShellHint => 'whoami / ls /data/adb';
+
+  @override
+  String get androidShellRootShellIdle => 'Not open';
+
+  @override
+  String get androidShellRootShellOpen => 'Open root shell';
+
+  @override
+  String androidShellRootShellOpened(int id) {
+    return 'Root shell opened (#$id)';
+  }
+
+  @override
+  String androidShellRootShellRunning(int id) {
+    return '#$id running';
+  }
+
+  @override
+  String get androidShellRootSu => 'su path';
+
+  @override
+  String get androidShellRootSuFailed =>
+
+  @override
+  String get androidShellRootSuMissing =>
+
+  @override
+  String get androidShellRootSuNotExecutable =>
+
+  @override
+  String get androidShellRootSwitch => 'Root mode switch';
+
+  @override
+  String get androidShellRootSwitchExpired =>
+
+  @override
+  String get androidShellRootSwitchOff => 'While on, the model can call the shell tool and run any command as root.';
+
+  @override
+  String androidShellRootSwitchOn(int hours) {
+    return 'While on, the model can run any command as root. This grant lasts $hours more hours and turns itself off then.';
+  }
+
+  @override
+  String get androidShellRootSwitchShort =>
+
+  @override
+  String get androidShellRootSwitchStrikes =>
+
+  @override
+  String get androidShellRootWrongDomain =>
 }

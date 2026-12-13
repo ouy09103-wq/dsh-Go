@@ -24,7 +24,7 @@ parser.add_argument('--case', action='append', choices=[
 args = parser.parse_args()
 out = args.output.resolve()
 out.mkdir(parents=True, exist_ok=False)
-runtime = args.source.resolve() / 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime'
+runtime = args.source.resolve() / 'app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/runtime'
 fixture = here / 'launch-stop-probe'
 controller = (runtime / 'RuntimeController.kt').read_text()
 sections = {}
@@ -83,7 +83,7 @@ if compiled.returncode != 0:
 records = []
 for case in args.case or ['pending-stop', 'stop-before-activity', 'rejected-stop', 'completed-decision']:
     command = ['java', '-cp', str(jar) + os.pathsep + str(stdlib),
-               'io.github.ccch1mneyyy.dsh_app.runtime.LaunchStopProbeKt', case]
+               'io.github.ouy09103.dsh_go_root.runtime.LaunchStopProbeKt', case]
     result = subprocess.run(command, text=True, capture_output=True, timeout=10)
     (out / f'{case}.stdout.log').write_text(result.stdout)
     (out / f'{case}.stderr.log').write_text(result.stderr)

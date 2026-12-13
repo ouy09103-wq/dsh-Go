@@ -42,6 +42,7 @@ import '../features/permission_page.dart';
 import '../onboarding/api_key_page.dart' show maskApiKey;
 import '../pets/pet_settings_page.dart';
 import '../phone/phone_control_screen.dart';
+import '../phone/android_shell_page.dart';
 import '../phone/system_actions_page.dart';
 import '../plugins/plugins_screen.dart';
 import '../plugins/seats/plugin_settings_tiles.dart';
@@ -123,6 +124,8 @@ class SettingsScreen extends ConsumerWidget {
         ? l10n.pluginsTurnedOn
         : l10n.hubValueOneStep;
     final plugins = ref.watch(installedPluginsProvider.select((s) => s.value?.length));
+    int mcpCount(WidgetRef ref) =>
+        ref.watch(localRuntimeProvider.select((s) => s.status.mcpServers)).where((s) => s.enabled).length;
     // Read only once the host's settings are at hand: the hub asks for nothing.
     final search = ref.exists(engineSettingsProvider) ? ref.watch(engineSettingsProvider).value : null;
     final newApi = search == null
@@ -324,6 +327,14 @@ class SettingsScreen extends ConsumerWidget {
                 spot: Spots.community,
                 onTap: () => _push(context, communityPage()),
               ),
+            SettingsTile(
+              icon: AppIcons.terminal,
+              tint: SettingsHues.help,
+              spot: Spots.root,
+              // Root 权限不再单独一页：它和 Android Shell 是同一件事（换身份执行
+              // 系统命令），开关、档位和控制台都在那里，只留一个入口。
+              onTap: () => _push(context, const AndroidShellPage()),
+            ),
             SettingsTile(
               icon: AppIcons.diagnostics,
               tint: SettingsHues.help,

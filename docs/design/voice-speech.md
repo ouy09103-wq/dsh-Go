@@ -9,7 +9,7 @@
 | 朗读与通话控制器 / 音频管线 | `app/lib/speech/`（`deepseek_speech.dart`, `read_aloud.dart`, `speech_audio.dart`）、`app/lib/ui/speech/voice_call_page.dart` |
 | 语音输入与端上流式 ASR | `app/lib/voice/`、`app/lib/state/{voice,streaming_asr,streaming_pcm}_state.dart`、`app/lib/ui/chat/voice/` |
 | 客户端与 Bridge 代理 | `packages/dsh_client/lib/src/speech_api.dart`、`runtime/bridge/dsh-go-bridge/lib/speech.js` |
-| Android 原生音声与采集 | `app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/{speech,voice}/` |
+| Android 原生音声与采集 | `app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/{speech,voice}/` |
 
 ## 1. DeepSeek 语音接口与凭据优先级
 

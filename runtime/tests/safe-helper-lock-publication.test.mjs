@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
-const source = fs.readFileSync(new URL('../../app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/SafeMode.kt', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../../app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/runtime/SafeMode.kt', import.meta.url), 'utf8');
 const script = source.match(/const val PLUGINS_SCRIPT = """([\s\S]*?)"""/)[1];
 const linux = { skip: process.platform !== 'linux', timeout: 20000 };
 const ownerPrefix = '.dsh-helper-lock-';

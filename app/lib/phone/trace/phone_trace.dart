@@ -176,6 +176,8 @@ class PhoneTraceCall {
     'tap_xy',
     'handoff',
     'android_shell',
+    'shell',
+    'shell_read',
     'diagnostics',
     'replay',
     'run',

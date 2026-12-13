@@ -113,12 +113,12 @@ def diagnostics_constants(source):
         if len(matches) != 1:
             raise CatalogError(f'DiagnosticsTool: expected one literal {label} declaration')
         declarations.append(matches[0])
-    return ('package io.github.ccch1mneyyy.dsh_app.phone\n'
+    return ('package io.github.ouy09103.dsh_go_root.phone\n'
             'object DiagnosticsTool {\n' + '\n'.join(declarations) + '\n}\n')
 
 
 def export_android(root, kotlinc, java):
-    android = root / 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone'
+    android = root / 'app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/phone'
     constants = diagnostics_constants((android / 'DiagnosticsTool.kt').read_text(encoding='utf-8'))
     with tempfile.TemporaryDirectory(prefix='ios-phone-catalog-') as directory:
         temporary = pathlib.Path(directory)

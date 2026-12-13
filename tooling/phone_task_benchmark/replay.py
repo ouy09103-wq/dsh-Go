@@ -14,7 +14,7 @@ from run import native_command
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-NATIVE_MAIN = "io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneReplayBenchmark"
+NATIVE_MAIN = "io.github.ouy09103.dsh_go_root.phone.benchmark.PhoneReplayBenchmark"
 SOURCE_PATHS = ("app/android", "tooling/phone_task_benchmark", "app/pubspec.yaml", "app/pubspec.lock")
 
 

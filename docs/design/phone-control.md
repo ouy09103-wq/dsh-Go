@@ -6,7 +6,7 @@
 
 | 模块 | 路径 |
 |---|---|
-| Android 无障碍、悬浮岛、特权服务与核心 | `app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/`（`a11y/ControlOverlay.kt`, `EdgeBeam.kt`, `OverlayPrefs.kt`, `OverlayScreen.kt`, `PhoneCore.kt`, `PhoneSkillDrafter.kt`） |
+| Android 无障碍、悬浮岛、特权服务与核心 | `app/android/app/src/main/kotlin/io/github/ouy09103/dsh_go_root/phone/`（`a11y/ControlOverlay.kt`, `EdgeBeam.kt`, `OverlayPrefs.kt`, `OverlayScreen.kt`, `PhoneCore.kt`, `PhoneSkillDrafter.kt`） |
 | Dart 通道、状态与页面 | `app/lib/phone/phone_channel.dart`、`app/lib/state/phone_{state,skills_state,thought}.dart`、`app/lib/ui/phone/` |
 | 技能起草提示词与评测夹具 | `app/android/app/src/main/assets/phone/skill_draft.md`、`docs/phone-eval/` |
 
@@ -51,5 +51,5 @@
 ```bash
 (cd app && flutter test test/phone/)
 # Android JVM 基准与解析单测（需 JDK + Android SDK）：
-(cd app/android && ./gradlew :app:testDebugUnitTest --tests "io.github.ccch1mneyyy.dsh_app.phone.*")
+(cd app/android && ./gradlew :app:testDebugUnitTest --tests "io.github.ouy09103.dsh_go_root.phone.*")
 ```

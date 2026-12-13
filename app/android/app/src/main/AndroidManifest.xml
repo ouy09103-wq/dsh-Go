@@ -376,7 +376,7 @@
             android:name=".phone.background.AdbPairingNotification$Receiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="io.github.ccch1mneyyy.dsh_app.PHONE_ADB_PAIR_CODE" />
+                <action android:name="io.github.ouy09103.dsh_go_root.PHONE_ADB_PAIR_CODE" />
             </intent-filter>
         </receiver>
 
