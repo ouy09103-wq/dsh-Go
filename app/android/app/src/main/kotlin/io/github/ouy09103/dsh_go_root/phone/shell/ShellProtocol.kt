@@ -24,9 +24,17 @@ object ShellProtocol {
     fun timeoutError(timeoutMs: Long): String? =
         if (timeoutMs !in 100..MAX_TIMEOUT_MS) "invalidTimeout" else null
 
+    /**
+     * The uid a channel's host is allowed to answer with.
+     *
+     * Only `root` may be 0: that host is started through su, and [RootIdentity] has already
+     * confirmed uid 0 in a non-app domain before this channel is used. The other two keep the
+     * app identity — a shizuku host answering 0 means a different manager started it.
+     */
     fun validUid(backend: String, uid: Int): Boolean = when (backend) {
         "adb" -> uid == 2000
         "shizuku" -> uid == 2000 || uid == 0
+        "root" -> uid == 0
         else -> false
     }
 

@@ -43,7 +43,13 @@ class ShellProtocolTest {
         assertTrue(ShellProtocol.validUid("shizuku", 2000))
         assertTrue(ShellProtocol.validUid("shizuku", 0))
         assertFalse(ShellProtocol.validUid("shizuku", 10_000))
-        assertFalse(ShellProtocol.validUid("root", 0))
+        // The root channel's host is started through su, so uid 0 is exactly what it must answer.
+        // Anything else means su handed back the app identity: accept it as root and the tool
+        // claims power the process does not have.
+        assertTrue(ShellProtocol.validUid("root", 0))
+        assertFalse(ShellProtocol.validUid("root", 10_453))
+        assertFalse(ShellProtocol.validUid("root", 2000))
+        assertFalse(ShellProtocol.validUid("unknown", 0))
     }
 
     @Test fun failureHasConsistentSafeResultShape() {
