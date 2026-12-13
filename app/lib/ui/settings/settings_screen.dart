@@ -124,8 +124,6 @@ class SettingsScreen extends ConsumerWidget {
         ? l10n.pluginsTurnedOn
         : l10n.hubValueOneStep;
     final plugins = ref.watch(installedPluginsProvider.select((s) => s.value?.length));
-    int mcpCount(WidgetRef ref) =>
-        ref.watch(localRuntimeProvider.select((s) => s.status.mcpServers)).where((s) => s.enabled).length;
     // Read only once the host's settings are at hand: the hub asks for nothing.
     final search = ref.exists(engineSettingsProvider) ? ref.watch(engineSettingsProvider).value : null;
     final newApi = search == null
