@@ -114,7 +114,10 @@ jobs:
           } > app/android/key.properties
 
       - name: Build APK
-        run: bash tooling/build-apk.sh -f arm64 --build-name "$VERSION"
+        run: |
+          # --no-companion：授权素材不在仓库里，CI 上拿不到，去掉它才不会卡在
+          # "no companion pack" 上（fork 一直这么打包）。
+          bash tooling/build-apk.sh -f arm64 --build-name "$VERSION" --no-companion
 
       - name: Release assets
         run: |
