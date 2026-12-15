@@ -5618,6 +5618,18 @@ abstract class L10n {
   /// **'一直显示'**
   String get botsPetAlways;
 
+  /// No description provided for @botsPetFadeIdle.
+  ///
+  /// In zh, this message translates to:
+  /// **'闲着时变淡'**
+  String get botsPetFadeIdle;
+
+  /// No description provided for @botsPetFadeIdleHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'没事时宠物和伙伴会淡一些，少挡屏幕'**
+  String get botsPetFadeIdleHint;
+
   /// No description provided for @botsPetOverlayShows.
   ///
   /// In zh, this message translates to:
@@ -7441,6 +7453,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'新建对话失败'**
   String get chatCreateFailed;
+
+  /// No description provided for @chatPresetFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'预设「{missing}」没有加载，这次新对话先用「{used}」'**
+  String chatPresetFallback(String missing, String used);
+
+  /// No description provided for @chatPresetFallbackNoDefault.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有设默认预设，这次新对话先用「{used}」'**
+  String chatPresetFallbackNoDefault(String used);
 
   /// No description provided for @chatSendMode.
   ///
@@ -17355,8 +17379,14 @@ abstract class L10n {
   /// No description provided for @engineProvidersUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机不支持自定义渠道'**
+  /// **'暂时读不到自定义渠道'**
   String get engineProvidersUnsupported;
+
+  /// No description provided for @engineProvidersUnavailableBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'主机没有提供自定义渠道的设置。常见原因是模型插件没有启动成功，比如导入的模型配置有误；也可能是主机上的 DSH 低于 0.2.1。可以到插件页看看哪个插件没加载成功，或重启引擎后再试。'**
+  String get engineProvidersUnavailableBody;
 
   /// No description provided for @engineProvidersNotConfiguredHere.
   ///
@@ -20267,6 +20297,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'回复出来时跟着轻震：文字很轻，新段落稍重，代码更脆，工具开始和返回各一下'**
   String get feelStreamHapticsHint;
+
+  /// No description provided for @feelStreamHapticsCoarse.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机的振动马达不够细腻，连着的轻震会糊成一片嗡嗡声，所以只保留点按、切换和完成这类震动'**
+  String get feelStreamHapticsCoarse;
 
   /// No description provided for @feelSounds.
   ///
@@ -25236,11 +25272,11 @@ abstract class L10n {
   /// **'服务器列表刚变过，请再试一次'**
   String get mcpConflict;
 
-  /// No description provided for @mcpOfficialWeb.
+  /// No description provided for @mcpSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'在网页版管理官方连接器'**
-  String get mcpOfficialWeb;
+  /// **'登录'**
+  String get mcpSignIn;
 
   /// No description provided for @mcpNameHint.
   ///
@@ -25425,7 +25461,7 @@ abstract class L10n {
   /// No description provided for @mcpOAuthHelp.
   ///
   /// In zh, this message translates to:
-  /// **'保存并打开后，在「账号」里登录'**
+  /// **'保存并打开后，就在这一页登录'**
   String get mcpOAuthHelp;
 
   /// No description provided for @mcpInheritedNote.
@@ -25709,6 +25745,228 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'「{title}」还在卸载，等它卸完再装'**
   String connectorStillRemoving(String title);
+
+  /// No description provided for @mcpHostAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加到主机设置'**
+  String get mcpHostAdd;
+
+  /// No description provided for @mcpHostAddHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'能设工具怎么加载、超时和断线重连'**
+  String get mcpHostAddHint;
+
+  /// No description provided for @mcpHostHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'写在主机设置里的 MCP 服务器，改动立刻生效。'**
+  String get mcpHostHint;
+
+  /// No description provided for @mcpHostPlainValues.
+  ///
+  /// In zh, this message translates to:
+  /// **'请求头和环境变量按原样存在主机设置里，不进密钥库；令牌请用「添加 MCP 服务器」。'**
+  String get mcpHostPlainValues;
+
+  /// No description provided for @mcpHeaderLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'每行一个，名称: 值'**
+  String get mcpHeaderLines;
+
+  /// No description provided for @mcpArgs.
+  ///
+  /// In zh, this message translates to:
+  /// **'参数'**
+  String get mcpArgs;
+
+  /// No description provided for @mcpArgLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'每行一个参数'**
+  String get mcpArgLines;
+
+  /// No description provided for @mcpEnvLines.
+  ///
+  /// In zh, this message translates to:
+  /// **'每行一个，名称=值'**
+  String get mcpEnvLines;
+
+  /// No description provided for @mcpToolLoading.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载工具'**
+  String get mcpToolLoading;
+
+  /// No description provided for @mcpToolLoadingEager.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动时全部加载'**
+  String get mcpToolLoadingEager;
+
+  /// No description provided for @mcpToolLoadingOnDemand.
+  ///
+  /// In zh, this message translates to:
+  /// **'用到时再加载'**
+  String get mcpToolLoadingOnDemand;
+
+  /// No description provided for @mcpToolLoadingHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'工具很多的服务器适合「用到时再加载」：模型先只看到目录，要用时再取。'**
+  String get mcpToolLoadingHint;
+
+  /// No description provided for @mcpTimeouts.
+  ///
+  /// In zh, this message translates to:
+  /// **'超时（秒）'**
+  String get mcpTimeouts;
+
+  /// No description provided for @mcpDefaultsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'不填就用框里浅色的值。'**
+  String get mcpDefaultsHint;
+
+  /// No description provided for @mcpTimeoutToolCall.
+  ///
+  /// In zh, this message translates to:
+  /// **'每次工具调用'**
+  String get mcpTimeoutToolCall;
+
+  /// No description provided for @mcpTimeoutStartup.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动'**
+  String get mcpTimeoutStartup;
+
+  /// No description provided for @mcpTimeoutClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get mcpTimeoutClose;
+
+  /// No description provided for @mcpReconnect.
+  ///
+  /// In zh, this message translates to:
+  /// **'断线重连'**
+  String get mcpReconnect;
+
+  /// No description provided for @mcpReconnectOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'断线后自动重连'**
+  String get mcpReconnectOn;
+
+  /// No description provided for @mcpReconnectAttempts.
+  ///
+  /// In zh, this message translates to:
+  /// **'最多重试次数'**
+  String get mcpReconnectAttempts;
+
+  /// No description provided for @mcpReconnectFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一次等待（秒）'**
+  String get mcpReconnectFirst;
+
+  /// No description provided for @mcpReconnectLongest.
+  ///
+  /// In zh, this message translates to:
+  /// **'最长等待（秒）'**
+  String get mcpReconnectLongest;
+
+  /// No description provided for @mcpUseOAuth.
+  ///
+  /// In zh, this message translates to:
+  /// **'用 OAuth 登录'**
+  String get mcpUseOAuth;
+
+  /// No description provided for @mcpHostOAuthHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'这里只改 OAuth 选项。要在 App 里登录，请用「添加 MCP 服务器」添加这个服务器'**
+  String get mcpHostOAuthHelp;
+
+  /// No description provided for @mcpOAuthRequestTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'请求超时（秒）'**
+  String get mcpOAuthRequestTimeout;
+
+  /// No description provided for @mcpOAuthWait.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待授权（秒）'**
+  String get mcpOAuthWait;
+
+  /// No description provided for @mcpOpenAuthorization.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开授权页'**
+  String get mcpOpenAuthorization;
+
+  /// No description provided for @mcpHostInherited.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个服务器来自主机的默认配置，可以改或关掉，不能删'**
+  String get mcpHostInherited;
+
+  /// No description provided for @mcpHostDeleteBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'它会从主机设置里删掉，已保存的 OAuth 授权不受影响'**
+  String get mcpHostDeleteBody;
+
+  /// No description provided for @mcpWholeNumber.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试次数要填正整数'**
+  String get mcpWholeNumber;
+
+  /// No description provided for @mcpPositiveSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间要填大于 0 的秒数'**
+  String get mcpPositiveSeconds;
+
+  /// No description provided for @mcpSecondsTooLong.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间太长了，最多约 24 天'**
+  String get mcpSecondsTooLong;
+
+  /// No description provided for @mcpAdvanced.
+  ///
+  /// In zh, this message translates to:
+  /// **'高级'**
+  String get mcpAdvanced;
+
+  /// No description provided for @mcpAdvancedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'工具加载、超时和断线重连'**
+  String get mcpAdvancedHint;
+
+  /// No description provided for @mcpAdvancedUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在改不了这些：服务器没有在运行，或者这台主机还不支持。'**
+  String get mcpAdvancedUnavailable;
+
+  /// No description provided for @mcpAdvancedReadOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台主机上，这些设置只能看，不能在 App 里改。'**
+  String get mcpAdvancedReadOnly;
+
+  /// No description provided for @mcpReconnectOrder.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一次等待不能比最长等待还长'**
+  String get mcpReconnectOrder;
 
   /// No description provided for @mediaGenerateTile.
   ///
@@ -34743,7 +35001,7 @@ abstract class L10n {
   /// No description provided for @connectorsHint.
   ///
   /// In zh, this message translates to:
-  /// **'飞书、钉钉这些官方连接器，和主机上运行的 MCP 服务器。连接器开启后，在「账号」里登录。'**
+  /// **'飞书、钉钉这些官方连接器，和主机上运行的 MCP 服务器。点开一个连接器登录它的账号。'**
   String get connectorsHint;
 
   /// No description provided for @connectorsAccounts.
@@ -36315,7 +36573,7 @@ abstract class L10n {
   /// No description provided for @remoteErrNoShell.
   ///
   /// In zh, this message translates to:
-  /// **'主机上没有 sh，只支持 Linux 和 macOS'**
+  /// **'主机上没有可用的 sh。Windows 主机要先装 Git for Windows'**
   String get remoteErrNoShell;
 
   /// No description provided for @remoteErrFingerprintChanged.
@@ -40265,6 +40523,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'宠物显示,显示时机'**
   String get searchKwPetDisplayWhen;
+
+  /// No description provided for @searchKwPetFade.
+  ///
+  /// In zh, this message translates to:
+  /// **'变淡,渐隐,透明,一直清晰'**
+  String get searchKwPetFade;
 
   /// No description provided for @searchKwPetOverlayShows.
   ///
@@ -45437,6 +45701,24 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'这里不能分叉'**
   String get stateChatForkUnavailable;
+
+  /// No description provided for @stateChatPresetBroken.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前预设里有插件没加载成功'**
+  String get stateChatPresetBroken;
+
+  /// No description provided for @stateChatPresetMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到当前预设'**
+  String get stateChatPresetMissing;
+
+  /// No description provided for @stateChatPresetGone.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到预设「{preset}」，提供它的插件可能已移除，或和当前引擎版本不兼容'**
+  String stateChatPresetGone(String preset);
 
   /// No description provided for @stateChatImagesTooLarge.
   ///

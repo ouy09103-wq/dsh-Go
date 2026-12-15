@@ -3019,6 +3019,12 @@ class L10nZh extends L10n {
   String get botsPetAlways => '一直显示';
 
   @override
+  String get botsPetFadeIdle => '闲着时变淡';
+
+  @override
+  String get botsPetFadeIdleHint => '没事时宠物和伙伴会淡一些，少挡屏幕';
+
+  @override
   String get botsPetOverlayShows => '悬浮窗里显示';
 
   @override
@@ -3999,6 +4005,16 @@ class L10nZh extends L10n {
 
   @override
   String get chatCreateFailed => '新建对话失败';
+
+  @override
+  String chatPresetFallback(String missing, String used) {
+    return '预设「$missing」没有加载，这次新对话先用「$used」';
+  }
+
+  @override
+  String chatPresetFallbackNoDefault(String used) {
+    return '没有设默认预设，这次新对话先用「$used」';
+  }
 
   @override
   String get chatSendMode => '发送方式';
@@ -9269,7 +9285,11 @@ class L10nZh extends L10n {
   String get engineProvidersStartEngine => '引擎运行后可添加渠道';
 
   @override
-  String get engineProvidersUnsupported => '这台主机不支持自定义渠道';
+  String get engineProvidersUnsupported => '暂时读不到自定义渠道';
+
+  @override
+  String get engineProvidersUnavailableBody =>
+      '主机没有提供自定义渠道的设置。常见原因是模型插件没有启动成功，比如导入的模型配置有误；也可能是主机上的 DSH 低于 0.2.1。可以到插件页看看哪个插件没加载成功，或重启引擎后再试。';
 
   @override
   String get engineProvidersNotConfiguredHere => '未在这台主机上配置';
@@ -10951,6 +10971,9 @@ class L10nZh extends L10n {
 
   @override
   String get feelStreamHapticsHint => '回复出来时跟着轻震：文字很轻，新段落稍重，代码更脆，工具开始和返回各一下';
+
+  @override
+  String get feelStreamHapticsCoarse => '这台手机的振动马达不够细腻，连着的轻震会糊成一片嗡嗡声，所以只保留点按、切换和完成这类震动';
 
   @override
   String get feelSounds => '界面音效';
@@ -13566,7 +13589,7 @@ class L10nZh extends L10n {
   String get mcpConflict => '服务器列表刚变过，请再试一次';
 
   @override
-  String get mcpOfficialWeb => '在网页版管理官方连接器';
+  String get mcpSignIn => '登录';
 
   @override
   String get mcpNameHint => '字母、数字、- 或 _，最多 32 个字符';
@@ -13661,7 +13684,7 @@ class L10nZh extends L10n {
   String get mcpScope => 'Scope（可选）';
 
   @override
-  String get mcpOAuthHelp => '保存并打开后，在「账号」里登录';
+  String get mcpOAuthHelp => '保存并打开后，就在这一页登录';
 
   @override
   String get mcpInheritedNote => '这个服务器由插件加进来，可以改或关掉，不能删';
@@ -13827,6 +13850,117 @@ class L10nZh extends L10n {
   String connectorStillRemoving(String title) {
     return '「$title」还在卸载，等它卸完再装';
   }
+
+  @override
+  String get mcpHostAdd => '添加到主机设置';
+
+  @override
+  String get mcpHostAddHint => '能设工具怎么加载、超时和断线重连';
+
+  @override
+  String get mcpHostHint => '写在主机设置里的 MCP 服务器，改动立刻生效。';
+
+  @override
+  String get mcpHostPlainValues => '请求头和环境变量按原样存在主机设置里，不进密钥库；令牌请用「添加 MCP 服务器」。';
+
+  @override
+  String get mcpHeaderLines => '每行一个，名称: 值';
+
+  @override
+  String get mcpArgs => '参数';
+
+  @override
+  String get mcpArgLines => '每行一个参数';
+
+  @override
+  String get mcpEnvLines => '每行一个，名称=值';
+
+  @override
+  String get mcpToolLoading => '加载工具';
+
+  @override
+  String get mcpToolLoadingEager => '启动时全部加载';
+
+  @override
+  String get mcpToolLoadingOnDemand => '用到时再加载';
+
+  @override
+  String get mcpToolLoadingHint => '工具很多的服务器适合「用到时再加载」：模型先只看到目录，要用时再取。';
+
+  @override
+  String get mcpTimeouts => '超时（秒）';
+
+  @override
+  String get mcpDefaultsHint => '不填就用框里浅色的值。';
+
+  @override
+  String get mcpTimeoutToolCall => '每次工具调用';
+
+  @override
+  String get mcpTimeoutStartup => '启动';
+
+  @override
+  String get mcpTimeoutClose => '关闭';
+
+  @override
+  String get mcpReconnect => '断线重连';
+
+  @override
+  String get mcpReconnectOn => '断线后自动重连';
+
+  @override
+  String get mcpReconnectAttempts => '最多重试次数';
+
+  @override
+  String get mcpReconnectFirst => '第一次等待（秒）';
+
+  @override
+  String get mcpReconnectLongest => '最长等待（秒）';
+
+  @override
+  String get mcpUseOAuth => '用 OAuth 登录';
+
+  @override
+  String get mcpHostOAuthHelp => '这里只改 OAuth 选项。要在 App 里登录，请用「添加 MCP 服务器」添加这个服务器';
+
+  @override
+  String get mcpOAuthRequestTimeout => '请求超时（秒）';
+
+  @override
+  String get mcpOAuthWait => '等待授权（秒）';
+
+  @override
+  String get mcpOpenAuthorization => '打开授权页';
+
+  @override
+  String get mcpHostInherited => '这个服务器来自主机的默认配置，可以改或关掉，不能删';
+
+  @override
+  String get mcpHostDeleteBody => '它会从主机设置里删掉，已保存的 OAuth 授权不受影响';
+
+  @override
+  String get mcpWholeNumber => '重试次数要填正整数';
+
+  @override
+  String get mcpPositiveSeconds => '时间要填大于 0 的秒数';
+
+  @override
+  String get mcpSecondsTooLong => '时间太长了，最多约 24 天';
+
+  @override
+  String get mcpAdvanced => '高级';
+
+  @override
+  String get mcpAdvancedHint => '工具加载、超时和断线重连';
+
+  @override
+  String get mcpAdvancedUnavailable => '现在改不了这些：服务器没有在运行，或者这台主机还不支持。';
+
+  @override
+  String get mcpAdvancedReadOnly => '这台主机上，这些设置只能看，不能在 App 里改。';
+
+  @override
+  String get mcpReconnectOrder => '第一次等待不能比最长等待还长';
 
   @override
   String get mediaGenerateTile => '生成';
@@ -18819,7 +18953,7 @@ class L10nZh extends L10n {
   String get connectorsEntrySubtitle => '官方连接器的账号，和主机上的 MCP 服务器';
 
   @override
-  String get connectorsHint => '飞书、钉钉这些官方连接器，和主机上运行的 MCP 服务器。连接器开启后，在「账号」里登录。';
+  String get connectorsHint => '飞书、钉钉这些官方连接器，和主机上运行的 MCP 服务器。点开一个连接器登录它的账号。';
 
   @override
   String get connectorsAccounts => '账号';
@@ -19725,7 +19859,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteErrNoShell => '主机上没有 sh，只支持 Linux 和 macOS';
+  String get remoteErrNoShell => '主机上没有可用的 sh。Windows 主机要先装 Git for Windows';
 
   @override
   String get remoteErrFingerprintChanged => '主机指纹和上次不一致，已断开';
@@ -21896,6 +22030,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPetDisplayWhen => '宠物显示,显示时机';
+
+  @override
+  String get searchKwPetFade => '变淡,渐隐,透明,一直清晰';
 
   @override
   String get searchKwPetOverlayShows => '悬浮伙伴,小屋里的她,像素宠物,Live2D';
@@ -24702,6 +24839,17 @@ class L10nZh extends L10n {
 
   @override
   String get stateChatForkUnavailable => '这里不能分叉';
+
+  @override
+  String get stateChatPresetBroken => '当前预设里有插件没加载成功';
+
+  @override
+  String get stateChatPresetMissing => '找不到当前预设';
+
+  @override
+  String stateChatPresetGone(String preset) {
+    return '找不到预设「$preset」，提供它的插件可能已移除，或和当前引擎版本不兼容';
+  }
 
   @override
   String get stateChatImagesTooLarge => '图片太大，少选几张再发';

@@ -3202,6 +3202,12 @@ class L10nEn extends L10n {
   String get botsPetAlways => 'Always';
 
   @override
+  String get botsPetFadeIdle => 'Fade when idle';
+
+  @override
+  String get botsPetFadeIdleHint => 'With nothing going on, the pet and your companion fade back a little';
+
+  @override
   String get botsPetOverlayShows => 'Show in the floating window';
 
   @override
@@ -4220,6 +4226,16 @@ class L10nEn extends L10n {
 
   @override
   String get chatCreateFailed => 'Couldn’t create chat';
+
+  @override
+  String chatPresetFallback(String missing, String used) {
+    return 'Preset “$missing” isn’t loaded, so this chat starts in “$used”';
+  }
+
+  @override
+  String chatPresetFallbackNoDefault(String used) {
+    return 'No default preset is set, so this chat starts in “$used”';
+  }
 
   @override
   String get chatSendMode => 'Send mode';
@@ -9763,7 +9779,11 @@ class L10nEn extends L10n {
   String get engineProvidersStartEngine => 'Start the engine to add providers';
 
   @override
-  String get engineProvidersUnsupported => 'This host doesn’t support custom providers';
+  String get engineProvidersUnsupported => 'Custom providers aren’t available right now';
+
+  @override
+  String get engineProvidersUnavailableBody =>
+      'The host isn’t offering custom provider settings. Usually the model plugin didn’t start, for example because an imported model setting is invalid. It can also mean the host’s DSH is older than 0.2.1. Check the Plugins page for a plugin that failed to load, or restart the engine and try again.';
 
   @override
   String get engineProvidersNotConfiguredHere => 'Not configured on this host';
@@ -11540,6 +11560,10 @@ class L10nEn extends L10n {
   @override
   String get feelStreamHapticsHint =>
       'Felt as a reply comes in: words faintly, a new paragraph a little firmer, code crisper, a tap as each tool starts and returns';
+
+  @override
+  String get feelStreamHapticsCoarse =>
+      'This phone\'s vibration motor can\'t play faint beats in quick succession without them blurring into a buzz, so it keeps to taps, switches and outcomes';
 
   @override
   String get feelSounds => 'UI sounds';
@@ -14294,7 +14318,7 @@ class L10nEn extends L10n {
   String get mcpConflict => 'The server list just changed. Try again';
 
   @override
-  String get mcpOfficialWeb => 'Manage official connectors on the web';
+  String get mcpSignIn => 'Sign-in';
 
   @override
   String get mcpNameHint => 'Letters, digits, - or _, up to 32 characters';
@@ -14389,7 +14413,7 @@ class L10nEn extends L10n {
   String get mcpScope => 'Scope (optional)';
 
   @override
-  String get mcpOAuthHelp => 'Once it’s saved and on, sign in under Accounts';
+  String get mcpOAuthHelp => 'Once it’s saved and on, sign in right on this page';
 
   @override
   String get mcpInheritedNote => 'A plugin adds this server: it can be edited or switched off, not deleted';
@@ -14572,6 +14596,122 @@ class L10nEn extends L10n {
   String connectorStillRemoving(String title) {
     return '$title is still being removed. Install it once that finishes';
   }
+
+  @override
+  String get mcpHostAdd => 'Add to host settings';
+
+  @override
+  String get mcpHostAddHint => 'Set how tools load, timeouts and reconnecting';
+
+  @override
+  String get mcpHostHint => 'An MCP server written in the host\'s settings. Changes apply at once.';
+
+  @override
+  String get mcpHostPlainValues =>
+      'Headers and environment variables are stored as is in the host settings, not in the credential store. For tokens, use Add MCP server.';
+
+  @override
+  String get mcpHeaderLines => 'One per line, Name: value';
+
+  @override
+  String get mcpArgs => 'Arguments';
+
+  @override
+  String get mcpArgLines => 'One argument per line';
+
+  @override
+  String get mcpEnvLines => 'One per line, NAME=value';
+
+  @override
+  String get mcpToolLoading => 'Tool loading';
+
+  @override
+  String get mcpToolLoadingEager => 'All at start';
+
+  @override
+  String get mcpToolLoadingOnDemand => 'When needed';
+
+  @override
+  String get mcpToolLoadingHint =>
+      'For servers with many tools, load them when needed: the model sees a catalog first and fetches a tool when it uses it.';
+
+  @override
+  String get mcpTimeouts => 'Timeouts (seconds)';
+
+  @override
+  String get mcpDefaultsHint => 'Leave a field empty to use the value shown faintly in it.';
+
+  @override
+  String get mcpTimeoutToolCall => 'Each tool call';
+
+  @override
+  String get mcpTimeoutStartup => 'Startup';
+
+  @override
+  String get mcpTimeoutClose => 'Shutdown';
+
+  @override
+  String get mcpReconnect => 'Reconnecting';
+
+  @override
+  String get mcpReconnectOn => 'Reconnect when the connection drops';
+
+  @override
+  String get mcpReconnectAttempts => 'Most attempts';
+
+  @override
+  String get mcpReconnectFirst => 'First wait (seconds)';
+
+  @override
+  String get mcpReconnectLongest => 'Longest wait (seconds)';
+
+  @override
+  String get mcpUseOAuth => 'Sign in with OAuth';
+
+  @override
+  String get mcpHostOAuthHelp =>
+      'Only the OAuth options are set here. To sign in from the app, add the server with Add MCP server';
+
+  @override
+  String get mcpOAuthRequestTimeout => 'Request timeout (seconds)';
+
+  @override
+  String get mcpOAuthWait => 'Authorization wait (seconds)';
+
+  @override
+  String get mcpOpenAuthorization => 'Open the authorization page';
+
+  @override
+  String get mcpHostInherited =>
+      'This server comes from the host\'s defaults: it can be changed or switched off, not deleted';
+
+  @override
+  String get mcpHostDeleteBody => 'It is removed from the host settings. A saved OAuth authorization stays';
+
+  @override
+  String get mcpWholeNumber => 'Attempts must be a whole number above 0';
+
+  @override
+  String get mcpPositiveSeconds => 'Times must be seconds above 0';
+
+  @override
+  String get mcpSecondsTooLong => 'That is too long: about 24 days at most';
+
+  @override
+  String get mcpAdvanced => 'Advanced';
+
+  @override
+  String get mcpAdvancedHint => 'How tools load, timeouts and reconnecting';
+
+  @override
+  String get mcpAdvancedUnavailable =>
+      'These can\'t be changed now: the server isn\'t running, or this host doesn\'t support it yet.';
+
+  @override
+  String get mcpAdvancedReadOnly => 'On this host these can only be viewed, not changed from the app.';
+
+  @override
+  String get mcpReconnectOrder => 'The first wait can\'t be longer than the longest wait';
 
   @override
   String get mediaGenerateTile => 'Create';
@@ -19798,7 +19938,7 @@ class L10nEn extends L10n {
 
   @override
   String get connectorsHint =>
-      'Official connectors such as Feishu and DingTalk, and the MCP servers the host runs. Once a connector is on, sign in under Accounts.';
+      'Official connectors such as Feishu and DingTalk, and the MCP servers the host runs. Open a connector to sign in to its account.';
 
   @override
   String get connectorsAccounts => 'Accounts';
@@ -20730,7 +20870,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get remoteErrNoShell => 'Host has no sh. Only Linux and macOS are supported.';
+  String get remoteErrNoShell => 'Host has no usable sh. A Windows host needs Git for Windows.';
 
   @override
   String get remoteErrFingerprintChanged => 'Host fingerprint changed. Disconnected.';
@@ -23044,6 +23184,9 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPetDisplayWhen => 'pet display,when to show';
+
+  @override
+  String get searchKwPetFade => 'fade,dim,transparent,always visible';
 
   @override
   String get searchKwPetOverlayShows => 'floating companion,room companion,pixel pet,live2d';
@@ -26027,6 +26170,17 @@ class L10nEn extends L10n {
 
   @override
   String get stateChatForkUnavailable => 'Can’t branch here';
+
+  @override
+  String get stateChatPresetBroken => 'A plugin in this preset didn’t load';
+
+  @override
+  String get stateChatPresetMissing => 'This preset can’t be found';
+
+  @override
+  String stateChatPresetGone(String preset) {
+    return 'Preset “$preset” isn’t available. The plugin that provides it may have been removed or may not work with this engine version';
+  }
 
   @override
   String get stateChatImagesTooLarge => 'Images are too large. Send fewer at once.';

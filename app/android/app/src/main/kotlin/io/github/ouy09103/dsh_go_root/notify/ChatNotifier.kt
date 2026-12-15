@@ -120,7 +120,7 @@ class ChatNotifier(private val app: Context) {
             .setContentIntent(openIntent(post, tag, id))
         if (post.attention) builder.setCategory(Notification.CATEGORY_REMINDER)
         // The floating pet is out and its bubble says 做完了 / 出错了: posted, but no banner, no sound.
-        io.github.ouy09103.dsh_go_root.pet.ResultSilence.apply(builder, tag, post.attention)
+        io.github.ouy09103.dsh_go_root.pet.ResultSilence.apply(builder, tag, post.attention, post.sessionId)
         // Approval buttons, in the approval card's order; not on the lock screen.
         if (!processing) {
             if (post.canApprove) actions[tag to id] = ActionEntry(post, postedAt) else actions.remove(tag to id)

@@ -100,12 +100,14 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onStart() {
+        startedCount++
         super.onStart()
         RemoteBackgroundService.onHostStarted(applicationContext)
         AndroidBackgroundProtection.get(this).setAppVisible(true)
     }
 
     override fun onStop() {
+        startedCount = (startedCount - 1).coerceAtLeast(0)
         RemoteBackgroundService.onHostStopped()
         AndroidBackgroundProtection.get(this).setAppVisible(false)
         super.onStop()
@@ -115,8 +117,10 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        io.github.ouy09103.dsh_go_root.companion.CompanionNotices.get(this).refreshBinding()
-        io.github.ouy09103.dsh_go_root.phone.background.BackgroundControl.get(applicationContext).restoreKeptChannel()
+        io.github.ouy09103.dsh_go_root.companion.CompanionNoticesPlugin.refreshBindingIfEnabled(this)
+        io.github.ouy09103.dsh_go_root.phone.background.BackgroundControl.peek()?.let { bg ->
+            (PhoneControl.peek()?.background ?: bg).restoreKeptChannel()
+        }
         PhoneControl.peek()?.onAppVisibilityChanged(resumed = true)
         inForeground = true
         // Another app may have been changed meanwhile.
@@ -306,6 +310,13 @@ class MainActivity : FlutterActivity() {
 
         /** 设置 › 性能 › 刷新率; the Flutter side owns the stored choice. */
         private var refreshMode = "auto"
+
+        /** Number of started [MainActivity] instances (between onStart and onStop). */
+        @Volatile var startedCount = 0
+            private set
+
+        /** The activity is started (visible even while a dialog pauses it). */
+        val isStarted: Boolean get() = startedCount > 0
 
         /** The app is on screen (resumed). */
         @Volatile var inForeground = false
